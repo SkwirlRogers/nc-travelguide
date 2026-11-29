@@ -45,7 +45,7 @@ export default function HomePage({ navigate, onToggleSave, isSaved }) {
         <div className="container" style={{ textAlign: 'center', maxWidth: '900px', position: 'relative', zIndex: 2 }}>
           {/* Badge Tagline */}
           <div className="badge badge-amber" style={{ marginBottom: '1.5rem', padding: '0.4rem 1rem', fontSize: '0.85rem' }}>
-            <TreePine size={16} /> Official Tar Heel Travel Platform
+            <TreePine size={16} /> Independent Tar Heel Travel Guide
           </div>
 
           <h1 style={{
