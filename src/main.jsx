@@ -6,11 +6,11 @@ import App from './App.jsx'
 class AppErrorBoundary extends Component {
   constructor(props) {
     super(props)
-    this.state = { hasError: false }
+    this.state = { hasError: false, errorMessage: '' }
   }
 
-  static getDerivedStateFromError() {
-    return { hasError: true }
+  static getDerivedStateFromError(error) {
+    return { hasError: true, errorMessage: error?.message || 'Unknown rendering error' }
   }
 
   componentDidCatch(error, info) {
@@ -24,6 +24,7 @@ class AppErrorBoundary extends Component {
           <p className="boot-recovery-kicker">North Carolina Travel Guide</p>
           <h1>We’re having trouble loading the interactive guide.</h1>
           <p>The travel information is still available below. Try reloading, or continue with the accessible county, region, and history links.</p>
+          <details><summary>Technical diagnostic</summary><code>{this.state.errorMessage}</code></details>
           <nav aria-label="Accessible site sections">
             <a href="/">Home</a>
             <a href="/counties">All 100 counties</a>
