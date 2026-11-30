@@ -44,10 +44,22 @@ function geometryRings(feature) {
 
 function makeProjector(features, width, height, padding) {
   const points = features.flatMap((feature) => geometryRings(feature).flat());
-  const xs = points.map((point) => point[0]);
-  const ys = points.map((point) => point[1]);
-  const minX = Math.min(...xs), maxX = Math.max(...xs);
-  const minY = Math.min(...ys), maxY = Math.max(...ys);
+  // Never spread the point arrays into Math.min/Math.max: the full statewide
+  // boundary set carries far more vertices than the engine's argument limit,
+  // which threw "Maximum call stack size exceeded" and blanked the whole app
+  // (the recovery screen then sat in front of the page). Single-pass loop.
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  for (const point of points) {
+    const x = point[0];
+    const y = point[1];
+    if (x < minX) minX = x;
+    if (x > maxX) maxX = x;
+    if (y < minY) minY = y;
+    if (y > maxY) maxY = y;
+  }
+  if (!points.length || !Number.isFinite(minX) || !Number.isFinite(minY) || maxX === minX || maxY === minY) {
+    return () => [width / 2, height / 2];
+  }
   const scale = Math.min((width - padding * 2) / (maxX - minX), (height - padding * 2) / (maxY - minY));
   const drawnWidth = (maxX - minX) * scale;
   const drawnHeight = (maxY - minY) * scale;
