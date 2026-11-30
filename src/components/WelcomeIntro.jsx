@@ -20,10 +20,18 @@ import React, { useEffect, useState } from 'react';
  * - "Travel Guide" in gold/cream serif, centred directly under
  *   "Welcome to North Carolina" on the picture (the picture itself has no
  *   "Travel Guide" line — it must not be left off).
- * - Gold "Ready to Travel" button dead centre in the middle of the
- *   silhouette (not covering Fayetteville).
- * The picture is widened horizontally (scaleX on the frame, see
- * .nc-pic-frame in index.css) so the silhouette does not look square/tall.
+ * - Gold "Ready to Travel" button BELOW the picture, in normal flow —
+ *   it is no longer overlaid on the picture at all. A live browser check
+ *   (2026-11-30, 3:26 PM EST) found the old button at top 37% covered
+ *   almost all of the Triad label and covered I-40 completely. Below the
+ *   picture it covers nothing, so the Triad label and I-40 stay fully
+ *   visible. (No autoFocus: focusing it would scroll the tall picture
+ *   past its top on load.)
+ * The frame is the full viewport width (see .nc-pic-frame in index.css):
+ * no centred portrait box, no blue side margins, no scaleX stretch — the
+ * picture keeps its true proportions and the whole picture is visible by
+ * scrolling. "Travel Guide" sits at top 15.2%, in clean sky under the
+ * picture's "Welcome to North Carolina" line.
  *
  * Dismissing the layer (Ready to Travel / Continue to the guide / Escape)
  * reveals the existing homepage underneath, untouched. The layer is an
@@ -83,12 +91,12 @@ export default function WelcomeIntro({ onEnter }) {
             alt="Welcome to North Carolina — Travel Guide. Leading states of the South, with North Carolina highlighted. A warm brown North Carolina silhouette with the S-curve highway and cars, old log and wood homes becoming a modern skyline, and Southern states in the water below. You're Coming Home and we're going to keep it that way."
           />
           <div className="nc-pic-guide" aria-hidden="true">Travel Guide</div>
-          <button type="button" className="nc-pic-ready" onClick={onEnter} autoFocus>
-            Ready to Travel ↗
-          </button>
         </div>
       )}
-      <div>
+      <div className="nc-pic-actions">
+        <button type="button" className="nc-pic-ready" onClick={onEnter}>
+          Ready to Travel ↗
+        </button>
         <button type="button" className="nc-pic-skip" onClick={onEnter}>
           Continue to the guide ↓
         </button>
