@@ -51,7 +51,7 @@ export default function HomePage({ navigate, onToggleSave, isSaved }) {
         <div className="container" style={{ textAlign: 'center', maxWidth: '900px', position: 'relative', zIndex: 2 }}>
           {/* Badge Tagline */}
           <div className="badge badge-amber" style={{ marginBottom: '1.5rem', padding: '0.4rem 1rem', fontSize: '0.85rem', color: '#fde68a', background: 'rgba(245,158,11,0.25)', borderColor: 'rgba(251,191,36,0.5)' }}>
-            <TreePine size={16} /> The unofficial field guide to every corner of North Carolina
+            <TreePine size={16} /> You're Coming Home and we're going to keep it that way.
           </div>
 
           <h1 style={{
