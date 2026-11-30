@@ -45,7 +45,7 @@ export default function HomePage({ navigate, onToggleSave, isSaved }) {
         <div className="container" style={{ textAlign: 'center', maxWidth: '900px', position: 'relative', zIndex: 2 }}>
           {/* Badge Tagline */}
           <div className="badge badge-amber" style={{ marginBottom: '1.5rem', padding: '0.4rem 1rem', fontSize: '0.85rem' }}>
-            <TreePine size={16} /> Independent Tar Heel Travel Guide
+            <TreePine size={16} /> The unofficial field guide to every corner of North Carolina
           </div>
 
           <h1 style={{
@@ -70,6 +70,37 @@ export default function HomePage({ navigate, onToggleSave, isSaved }) {
           }}>
             Explore North Carolina's 100 counties, 360+ municipalities, state heritage, coastal escapes, mountain summits, and world-famous barbecue trails.
           </p>
+
+          {/* The 3-second promise + three ways in */}
+          <p style={{
+            fontSize: 'clamp(1.15rem, 2.4vw, 1.5rem)',
+            fontWeight: 700,
+            color: '#ffffff',
+            marginBottom: '1.25rem',
+            lineHeight: 1.4,
+            textShadow: '0 2px 10px rgba(0,0,0,0.9)'
+          }}>
+            Plan your next North Carolina trip by region, county, or experience.
+          </p>
+
+          <div style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            gap: '0.75rem',
+            justifyContent: 'center',
+            maxWidth: '750px',
+            margin: '0 auto 2rem auto'
+          }}>
+            <button type="button" onClick={() => navigate('/experiences')} className="btn btn-primary" style={{ padding: '0.8rem 1.5rem' }}>
+              Find a destination <ArrowRight size={18} />
+            </button>
+            <button type="button" onClick={() => navigate('/counties')} className="btn btn-secondary" style={{ padding: '0.8rem 1.5rem' }}>
+              Browse all 100 counties
+            </button>
+            <button type="button" onClick={() => navigate('/travel-ideas')} className="btn btn-secondary" style={{ padding: '0.8rem 1.5rem' }}>
+              Explore weekend trips
+            </button>
+          </div>
 
           {/* Quick Search Widget */}
           <form onSubmit={handleHeroSearch} style={{
