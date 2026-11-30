@@ -581,52 +581,48 @@ body.dark-archive textarea:focus-visible {
 /* Footer links sit on a light footer: dark blue, not light blue. */
 footer a { color: var(--accent-blue-dark); }
 
-/* ---- Welcome intro layer (homepage only, overlays the existing page) ---- */
-.nc-welcome {
-  position: fixed; inset: 0; z-index: 1500; overflow-y: auto;
-  background: linear-gradient(180deg, #7cb8e0 0%, #4b9cd3 45%, #3a8bc2 100%);
-  color: #fff;
+/* ---- Welcome intro layer (homepage only) — the picture IS the welcome ---- */
+/* The exact welcome picture is public/welcome-intro.webp.b64 (base64 of the
+ * generated welcome picture, SHA-256 8ed9d278...). WelcomeIntro.jsx decodes
+ * it to the identical bytes and shows it whole. Nothing here redraws it:
+ * no HTML silhouette, no city labels, no shields — they are all in the
+ * picture. Only two overlays sit on top of it: "Travel Guide" under the
+ * "Welcome to North Carolina" line, and the gold "Ready to Travel" button
+ * dead centre in the middle of the silhouette. */
+.nc-pic-welcome {
+  position: fixed; inset: 0; z-index: 9999; overflow-y: auto; overflow-x: clip;
+  background: #4b9cd3;
+  display: flex; flex-direction: column; align-items: center;
+  padding: 0.75rem 0 1.5rem;
 }
-.nc-welcome-inner { max-width: 1100px; margin: 0 auto; padding: 1.25rem 1rem 2rem; text-align: center; }
-.nc-welcome-kicker { font-size: 0.72rem; letter-spacing: 0.14em; font-weight: 800; color: #0f2f4d; text-transform: uppercase; }
-.nc-welcome-states { display: flex; flex-wrap: wrap; gap: 0.35rem; justify-content: center; margin: 0.6rem 0 0.9rem; }
-.nc-welcome-states span { background: rgba(255,255,255,0.25); color: #fff; border: 1px solid rgba(255,255,255,0.5); padding: 0.2rem 0.55rem; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
-.nc-welcome-states span.nc-state { background: #fff; color: #7a4a2b; border-color: #7a4a2b; }
-.nc-welcome-title { font-family: var(--font-heading); font-size: clamp(2rem, 6vw, 3.6rem); font-weight: 900; color: #fff; text-shadow: 0 3px 18px rgba(0,0,0,0.35); line-height: 1.05; margin: 0; }
-.nc-welcome-sub { font-family: var(--font-heading); font-size: clamp(1.2rem, 3.4vw, 1.9rem); color: #fde68a; font-weight: 700; margin-top: 0.1rem; }
-.nc-welcome-byline { color: rgba(255,255,255,0.92); font-size: 0.95rem; margin: 0.5rem 0 0; }
-.nc-welcome-captions { display: flex; justify-content: space-between; gap: 1rem; max-width: 1000px; margin: 0.9rem auto 0; color: rgba(255,255,255,0.92); font-size: 0.8rem; font-weight: 600; text-align: left; }
-.nc-welcome-captions span:last-child { text-align: right; }
-.nc-welcome-stage { position: relative; width: 100%; max-width: 1000px; margin: 0.25rem auto 0; aspect-ratio: 1000 / 430; }
-.nc-welcome-stage svg.nc-silhouette { position: absolute; inset: 0; width: 100%; height: 100%; }
-.nc-welcome-city { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; pointer-events: none; z-index: 2; }
-.nc-welcome-city i { width: 7px; height: 7px; border-radius: 50%; background: #fff; border: 1.5px solid #7a4a2b; display: block; }
-.nc-welcome-city em { font-style: normal; font-size: 0.68rem; font-weight: 700; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,0.75); white-space: nowrap; line-height: 1.15; }
-.nc-welcome-city.small em { font-size: 0.6rem; }
-.nc-welcome-shield { position: absolute; transform: translate(-50%, -50%); background: #fff; color: #0f172a; border: 2px solid #0f172a; border-radius: 6px; font-size: 0.62rem; font-weight: 800; padding: 0.1rem 0.3rem; line-height: 1; box-shadow: 0 1px 4px rgba(0,0,0,0.35); z-index: 2; white-space: nowrap; }
-.nc-welcome-speck { position: absolute; width: 6px; height: 6px; border-radius: 50%; z-index: 1; animation: nc-speck-pop 4s ease-in-out infinite; }
-@keyframes nc-speck-pop { 0%, 100% { opacity: 0.25; transform: scale(0.7); } 50% { opacity: 1; transform: scale(1.15); } }
-.nc-welcome-ready { position: absolute; left: 50%; top: 62%; transform: translate(-50%, -50%); background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #000; font-weight: 800; padding: 0.8rem 1.6rem; border-radius: 999px; font-size: 1rem; box-shadow: 0 6px 20px rgba(0,0,0,0.4); z-index: 3; min-height: 48px; }
-.nc-welcome-ready:hover { background: linear-gradient(135deg, #fde68a, #fbbf24); }
-.nc-welcome-caption { font-size: 0.78rem; color: rgba(255,255,255,0.9); margin-top: 0.6rem; }
-.nc-welcome-splash { margin-top: 1.25rem; background: rgba(255,255,255,0.18); border-top: 3px solid rgba(255,255,255,0.5); border-radius: 18px 18px 0 0; padding: 1rem 0.75rem 1.25rem; }
-.nc-welcome-splash h3 { color: #fff; font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; margin: 0 0 0.6rem; }
-.nc-welcome-splash-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; justify-content: center; }
-.nc-welcome-splash-chips span { background: rgba(255,255,255,0.28); color: #fff; border: 1px solid rgba(255,255,255,0.55); padding: 0.2rem 0.55rem; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
-.nc-welcome-splash-chips button { background: #fff; color: #7a4a2b; border: 2px solid #7a4a2b; padding: 0.2rem 0.55rem; border-radius: 999px; font-size: 0.72rem; font-weight: 800; cursor: pointer; }
-.nc-welcome-slogan { font-family: var(--font-heading); font-size: clamp(1.15rem, 3.4vw, 1.7rem); font-weight: 800; color: #fff; margin: 0.85rem 0 0.25rem; }
-.nc-welcome-leader { color: #fde68a; font-weight: 700; }
-.nc-welcome-skip { background: none; color: rgba(255,255,255,0.92); text-decoration: underline; font-size: 0.85rem; margin-top: 0.9rem; cursor: pointer; }
-.nc-welcome-hidden { max-width: 720px; margin: 1rem auto 0; background: rgba(8,13,25,0.55); border: 1px solid rgba(255,255,255,0.4); border-radius: 12px; padding: 1rem; text-align: left; color: #fff; font-size: 0.9rem; line-height: 1.6; }
+.nc-pic-frame {
+  position: relative;
+  width: min(82vw, 46dvh);
+  aspect-ratio: 1152 / 2048;
+  transform: scaleX(1.12);
+  transform-origin: center center;
+  flex: none;
+}
+.nc-pic-img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.nc-pic-guide {
+  position: absolute; left: 50%; top: 17.4%; transform: translateX(-50%);
+  font-family: var(--font-heading); font-weight: 700;
+  font-size: clamp(1.05rem, 4.2vw, 1.9rem); color: #fde68a;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.45); white-space: nowrap; letter-spacing: 0.02em;
+}
+.nc-pic-ready {
+  position: absolute; left: 50%; top: 37%; transform: translate(-50%, -50%);
+  background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #000;
+  font-weight: 800; padding: 0.8rem 1.6rem; border-radius: 999px; font-size: 1rem;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.45); z-index: 3; min-height: 48px;
+  cursor: pointer; border: none; white-space: nowrap;
+}
+.nc-pic-ready:hover { background: linear-gradient(135deg, #fde68a, #fbbf24); }
+.nc-pic-skip {
+  background: none; border: none; color: rgba(255,255,255,0.95);
+  text-decoration: underline; font-size: 0.9rem; margin-top: 1rem; cursor: pointer;
+}
+.nc-pic-loading { color: #fff; font-weight: 700; padding: 3rem 1rem; text-align: center; }
 @media (max-width: 640px) {
-  .nc-welcome-stage { aspect-ratio: 1000 / 560; }
-  .nc-welcome-city em { font-size: 0.58rem; }
-  .nc-welcome-city.small em { font-size: 0.52rem; }
-  .nc-welcome-shield { font-size: 0.55rem; padding: 0.08rem 0.22rem; }
-  .nc-welcome-ready { padding: 0.7rem 1.2rem; font-size: 0.92rem; top: 60%; }
-  .nc-welcome-inner { padding: 1rem 0.75rem 1.5rem; }
-  .nc-welcome-captions { display: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .nc-welcome-speck { animation: none; }
+  .nc-pic-ready { padding: 0.7rem 1.25rem; font-size: 0.92rem; }
 }
