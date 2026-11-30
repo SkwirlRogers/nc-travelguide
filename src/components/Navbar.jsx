@@ -193,12 +193,14 @@ export default function Navbar({ currentPath, navigate, savedItemsCount, onOpenS
 
       {/* Inline styles for media query responsiveness */}
       <style>{`
-        @media (min-width: 900px) {
+        @media (min-width: 1200px) {
           .desktop-nav { display: flex !important; }
           .mobile-menu-btn { display: none !important; }
-          /* 2026-11-30: nav labels wrapped to two lines even at 1920px.
-             The header container is wider than the page container so all
-             seven labels fit on one line; buttons never wrap or shrink. */
+          /* 2026-11-30: desktop nav now appears only at 1200px and up,
+             so the seven labels never compete with the hamburger below
+             that width. The header container is wider than the page
+             container so all seven labels fit on one line; buttons
+             never wrap or shrink. */
           .nc-header-inner { max-width: 1440px !important; }
           .desktop-nav button { white-space: nowrap !important; flex-shrink: 0 !important; }
           .nc-brand-title, .nc-brand-tagline { white-space: nowrap; }

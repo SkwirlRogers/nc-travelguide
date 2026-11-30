@@ -6,6 +6,13 @@ export function makeSlug(str) {
   return str.toLowerCase().trim().replace(/[^\w\s-]/g, "").replace(/[\s_-]+/g, "-").replace(/^-+|-+$/g, "");
 }
 
+/* Search normalisation (2026-11-30): strip spaces, hyphens and
+ * underscores so "New Hanover", "NewHanover" and "new-hanover" all match
+ * the same county, without changing any record. */
+export function normalizeSearch(value) {
+  return String(value || "").toLowerCase().replace(/[\s_-]+/g, "").replace(/[^\w]/g, "").trim();
+}
+
 export function formatNumber(val) {
   if (!val) return "N/A";
   const clean = String(val).replace(/,/g, "").split(".")[0];

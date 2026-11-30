@@ -65,9 +65,9 @@ export default function HomePage({ navigate, onToggleSave, isSaved }) {
           }}>
             Discover the Tar Heel State: <br />
             {/* 2026-11-30: the dark amber gradient text was unreadable over the
-                dark autumn photo, so this line is solid bright amber with a
-                hard shadow. Words unchanged. */}
-            <span style={{ color: '#fbbf24', textShadow: '0 2px 18px rgba(0,0,0,0.95), 0 0 42px rgba(0,0,0,0.65)' }}>From the Blue Ridge to the Outer Banks</span>
+                dark autumn photo, so this line is solid pale cream-gold
+                (#fff2c4) with a harder shadow. Words unchanged. */}
+            <span style={{ color: '#fff2c4', textShadow: '0 2px 20px rgba(0,0,0,1), 0 0 48px rgba(0,0,0,0.85)' }}>From the Blue Ridge to the Outer Banks</span>
           </h1>
 
           <p style={{
@@ -131,7 +131,7 @@ export default function HomePage({ navigate, onToggleSave, isSaved }) {
                 name="query"
                 autoComplete="off"
                 type="text"
-                placeholder="Search counties or attractions — try Wake, Dare, Biltmore…"
+                placeholder="Search NC counties or places…"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 style={{

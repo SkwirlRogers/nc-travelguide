@@ -1,0 +1,127 @@
+/* ---- 2026-11-30 corrected surgical patch (ChatGPT consultation) ---- */
+/* New rules only. Nothing in index.css is rewritten here; these rules
+ * refine the existing responsive rules. The welcome picture itself is
+ * never redrawn — it is animated in place, whole, and the overlays sit
+ * on top of it. The existing prefers-reduced-motion block in index.css
+ * already collapses all of these animations for users who ask for it. */
+
+/* Welcome opening: the whole picture frame opens in 3D on load.
+ * The picture is one flattened image, so the silhouette and buildings
+ * cannot rotate separately — the frame itself does the opening. */
+.nc-pic-frame {
+  animation: nc-pic-open 1.8s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  transform-origin: 50% 30%;
+}
+@keyframes nc-pic-open {
+  from {
+    transform: perspective(1100px) rotateX(14deg) scale(0.94);
+    opacity: 0.55;
+  }
+  to {
+    transform: perspective(1100px) rotateX(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Overlay layer for the county dots, the S-curve cars and the sweep.
+ * It never intercepts taps except on the Texas doorway button. */
+.nc-pic-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* County dots: pop up like little fish in a pond, disappear and
+ * reappear in a cycle (staggered with inline animation-delay). */
+.nc-pic-county-dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.65), 0 1px 6px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  animation: nc-pic-fish 6s ease-in-out infinite;
+}
+@keyframes nc-pic-fish {
+  0%, 100% { opacity: 0; transform: scale(0.4); }
+  18% { opacity: 1; transform: scale(1.15); }
+  32% { opacity: 1; transform: scale(1); }
+  55% { opacity: 0.85; }
+  70% { opacity: 0; transform: scale(0.4); }
+}
+
+/* Little cars on the S-curve highways (I-40, I-95, I-85, US 1, US 70).
+ * The path is an overlay only; motion is SMIL inside the SVG. */
+.nc-pic-cars {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* One soft gold city sweep across the frame on load. */
+.nc-pic-sweep {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.nc-pic-sweep::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: -30%;
+  width: 34%;
+  background: linear-gradient(100deg, transparent, rgba(253, 230, 138, 0.28), transparent);
+  transform: skewX(-12deg);
+  animation: nc-pic-sweep 2.6s ease-out 0.9s both;
+}
+@keyframes nc-pic-sweep {
+  from { left: -30%; }
+  to { left: 110%; }
+}
+
+/* Tiny Texas doorway: the petite Texas at the very tip bottom centre
+ * of the picture is a hyperlink into the hidden-history page. */
+.nc-pic-texas {
+  position: absolute;
+  left: 50%;
+  top: 94.5%;
+  transform: translateX(-50%);
+  z-index: 3;
+  background: rgba(9, 14, 26, 0.72);
+  color: #fde68a;
+  border: 1px solid rgba(253, 230, 138, 0.65);
+  border-radius: 999px;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* ---- Discover mobile refinements (600px / 390px) ---- */
+@media (max-width: 600px) {
+  /* Region cards drop to a 160px minimum so two fit side by side
+   * instead of one wide card spilling off a phone. */
+  .nc-region-cards {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)) !important;
+  }
+  .nc-region-info-grid {
+    grid-template-columns: 1fr !important;
+  }
+  /* County list and map go full width on phones. */
+  .nc-atlas-map-panel,
+  .nc-atlas-results {
+    width: 100%;
+  }
+}
+
+@media (max-width: 390px) {
+  /* The county map never grows taller than the phone screen. */
+  .nc-atlas-map {
+    max-height: 320px !important;
+  }
+}

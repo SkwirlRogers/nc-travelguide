@@ -24,7 +24,12 @@ export default function RegionsPage({ navigate }) {
             From the high alpine ridges of the Blue Ridge Parkway down through the rolling Piedmont heartland to 300+ miles of Atlantic coastal barrier islands.
           </p>
           <p style={{ color: 'var(--text-secondary)', maxWidth: '750px', margin: '0.75rem auto 0', fontSize: '0.9rem', lineHeight: 1.5 }}>
-            Regional totals overlap where counties bridge more than one macro-region. All 100 counties are represented; four cross-region counties are included in each applicable region.
+            {/* 2026-11-30: every county sits in exactly one macro-region,
+                so the four regional totals add up to exactly 100 counties —
+                Mountains 27, Central Piedmont 34, Atlantic Coastal 33,
+                Sandhills / Inner Coastal 6. The old "four cross-region
+                counties counted twice" copy that summed to 104 was stale. */}
+            Every county sits in exactly one macro-region, so the four regional totals add up to exactly 100 counties: Mountains 27, Central Piedmont 34, Atlantic Coastal 33, Sandhills / Inner Coastal 6.
           </p>
         </div>
 
@@ -65,7 +70,7 @@ export default function RegionsPage({ navigate }) {
                   boxShadow: 'var(--shadow-md)'
                 }}
               >
-                <div style={{
+                <div className="nc-region-info-grid" style={{
                   display: 'grid',
                   gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
                   gap: '2rem',
@@ -125,7 +130,7 @@ export default function RegionsPage({ navigate }) {
                   <h4 style={{ fontSize: '1.1rem', marginBottom: '1rem', color: 'var(--accent-amber-light)' }}>
                     Sub-Regions & Destinations in {region.name}:
                   </h4>
-                  <div style={{
+                  <div className="nc-region-cards" style={{
                     display: 'grid',
                     gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))',
                     gap: '1rem'

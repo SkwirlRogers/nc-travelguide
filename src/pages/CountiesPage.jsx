@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { MapPin, Search, ArrowRight, Building, Users, Compass, ExternalLink } from 'lucide-react';
-import { getAllCounties, formatNumber, makeSlug } from '../utils/countyDirectoryHelpers';
+import { getAllCounties, formatNumber, makeSlug, normalizeSearch } from '../utils/countyDirectoryHelpers';
 import { getCountyMacroRegions } from '../utils/regionHelpers';
 import InteractiveNCMap from '../components/InteractiveNCMap';
 import CountyOutlineMap from '../components/CountyOutlineMap';
@@ -16,12 +16,15 @@ export default function CountiesPage({ navigate, initialRegion = 'all' }) {
 
   const filteredCounties = useMemo(() => {
     return allCounties.filter(county => {
-      const q = searchTerm.toLowerCase().trim();
+      // 2026-11-30: normalised search, so "New Hanover", "NewHanover"
+      // and "new-hanover" all match the same county. Records unchanged.
+      const q = normalizeSearch(searchTerm);
       const matchesSearch = !q || (
-        county.County.toLowerCase().includes(q) ||
-        (county['Major Cities'] && county['Major Cities'].toLowerCase().includes(q)) ||
-        (county.Region && county.Region.toLowerCase().includes(q)) ||
-        (county['Sub-Region'] && county['Sub-Region'].toLowerCase().includes(q))
+        normalizeSearch(county.County).includes(q) ||
+        normalizeSearch(county.slug || '').includes(q) ||
+        (county['Major Cities'] && normalizeSearch(county['Major Cities']).includes(q)) ||
+        (county.Region && normalizeSearch(county.Region).includes(q)) ||
+        (county['Sub-Region'] && normalizeSearch(county['Sub-Region']).includes(q))
       );
 
       const matchesRegion = regionFilter === 'all' || getCountyMacroRegions(county).includes(regionFilter);
