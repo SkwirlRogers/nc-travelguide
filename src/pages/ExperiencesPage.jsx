@@ -177,7 +177,7 @@ export default function ExperiencesPage({ initialQuery = '', initialRegion = 'al
                 setCountyFilter('all');
                 setCategoryFilter('all');
               }}
-              style={{ color: 'var(--accent-amber-light)', textDecoration: 'underline' }}
+              style={{ color: 'var(--accent-amber-darker)', textDecoration: 'underline' }}
             >
               Reset Filters
             </button>
@@ -194,7 +194,7 @@ export default function ExperiencesPage({ initialQuery = '', initialRegion = 'al
         ) : (
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(380px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 320px), 1fr))',
             gap: '1.5rem'
           }}>
             {results.map((item) => {
@@ -236,7 +236,7 @@ export default function ExperiencesPage({ initialQuery = '', initialRegion = 'al
 
                     <h3 style={{ fontSize: '1.25rem', color: 'var(--text-primary)', marginBottom: '0.4rem' }}>{item.title}</h3>
 
-                    <div style={{ fontSize: '0.85rem', color: 'var(--accent-amber-light)', display: 'flex', alignItems: 'center', gap: '0.3rem', marginBottom: '0.75rem' }}>
+                    <div style={{ fontSize: '0.85rem', color: 'var(--accent-amber-darker)', display: 'flex', alignItems: 'center', gap: '0.3rem', marginBottom: '0.75rem' }}>
                       <MapPin size={14} /> {item.city ? `${item.city}, ` : ''}{item.county} County ({item.region})
                     </div>
 
@@ -256,7 +256,7 @@ export default function ExperiencesPage({ initialQuery = '', initialRegion = 'al
                   }}>
                     <button
                       onClick={() => navigate(`/counties/${item.county.toLowerCase().replace(/\s+/g, '-')}-county`)}
-                      style={{ fontSize: '0.85rem', color: 'var(--accent-blue-light)', fontWeight: 600 }}
+                      style={{ fontSize: '0.85rem', color: 'var(--accent-blue-dark)', fontWeight: 600 }}
                     >
                       {item.county} County Page
                     </button>

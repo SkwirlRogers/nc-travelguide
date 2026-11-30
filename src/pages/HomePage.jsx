@@ -9,9 +9,11 @@ import LiveWeatherConditions from '../components/LiveWeatherConditions';
 import LiveTravelConditions from '../components/LiveTravelConditions';
 import AudioStoryTrails from '../components/AudioStoryTrails';
 import NCEssentialsGuide from '../components/NCEssentialsGuide';
+import WelcomeIntro from '../components/WelcomeIntro';
 
 export default function HomePage({ navigate, onToggleSave, isSaved }) {
   const [searchQuery, setSearchQuery] = useState('');
+  const [welcomeOpen, setWelcomeOpen] = useState(true);
   const macroRegions = getMacroRegions();
   const allCounties = getAllCounties();
   
@@ -29,6 +31,10 @@ export default function HomePage({ navigate, onToggleSave, isSaved }) {
 
   return (
     <div className="animate-fade-in">
+      {/* Welcome intro layer: sits on top of the existing homepage; dismissing
+          it reveals the guide underneath. Nothing below this is changed. */}
+      {welcomeOpen && <WelcomeIntro onEnter={() => setWelcomeOpen(false)} navigate={navigate} />}
+
       {/* 1. Grand Opening Hero Display (Linn Cove Viaduct) */}
       <section style={{
         position: 'relative',
@@ -44,7 +50,7 @@ export default function HomePage({ navigate, onToggleSave, isSaved }) {
       }}>
         <div className="container" style={{ textAlign: 'center', maxWidth: '900px', position: 'relative', zIndex: 2 }}>
           {/* Badge Tagline */}
-          <div className="badge badge-amber" style={{ marginBottom: '1.5rem', padding: '0.4rem 1rem', fontSize: '0.85rem' }}>
+          <div className="badge badge-amber" style={{ marginBottom: '1.5rem', padding: '0.4rem 1rem', fontSize: '0.85rem', color: '#fde68a', background: 'rgba(245,158,11,0.25)', borderColor: 'rgba(251,191,36,0.5)' }}>
             <TreePine size={16} /> The unofficial field guide to every corner of North Carolina
           </div>
 
@@ -150,19 +156,19 @@ export default function HomePage({ navigate, onToggleSave, isSaved }) {
             margin: '0 auto'
           }}>
             <div className="glass-panel" style={{ padding: '0.75rem 1rem', textAlign: 'center' }}>
-              <div style={{ fontSize: '1.6rem', fontWeight: 800, color: 'var(--accent-amber-light)' }}>100</div>
+              <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#b45309' }}>100</div>
               <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>NC Counties</div>
             </div>
             <div className="glass-panel" style={{ padding: '0.75rem 1rem', textAlign: 'center' }}>
-              <div style={{ fontSize: '1.6rem', fontWeight: 800, color: 'var(--accent-blue-light)' }}>361</div>
+              <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#1d4ed8' }}>361</div>
               <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>Municipalities</div>
             </div>
             <div className="glass-panel" style={{ padding: '0.75rem 1rem', textAlign: 'center' }}>
-              <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#34d399' }}>600+</div>
+              <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#047857' }}>600+</div>
               <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>Places & Dining</div>
             </div>
             <div className="glass-panel" style={{ padding: '0.75rem 1rem', textAlign: 'center' }}>
-              <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#f87171' }}>4</div>
+              <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#b91c1c' }}>4</div>
               <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>Macro Regions</div>
             </div>
           </div>
@@ -184,7 +190,7 @@ export default function HomePage({ navigate, onToggleSave, isSaved }) {
 
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(270px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 270px), 1fr))',
             gap: '1.5rem'
           }}>
             {macroRegions.map((region) => (
@@ -223,10 +229,10 @@ export default function HomePage({ navigate, onToggleSave, isSaved }) {
                     </p>
                   </div>
                   <div>
-                    <div style={{ fontSize: '0.8rem', color: 'var(--accent-amber-light)', fontWeight: 600, marginBottom: '0.75rem' }}>
+                    <div style={{ fontSize: '0.8rem', color: '#b45309', fontWeight: 600, marginBottom: '0.75rem' }}>
                       📍 {region.featuredCities}
                     </div>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.88rem', color: 'var(--accent-blue-light)', fontWeight: 600 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.88rem', color: '#1d4ed8', fontWeight: 600 }}>
                       View Region Viewpoint <ArrowRight size={16} />
                     </div>
                   </div>
@@ -249,7 +255,7 @@ export default function HomePage({ navigate, onToggleSave, isSaved }) {
 
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
             gap: '1.5rem'
           }}>
             {/* Card 1: 100 Counties */}
@@ -268,13 +274,13 @@ export default function HomePage({ navigate, onToggleSave, isSaved }) {
                 justifyContent: 'center',
                 marginBottom: '1.2rem'
               }}>
-                <MapPin size={26} color="var(--accent-amber-light)" />
+                <MapPin size={26} color="#b45309" />
               </div>
               <h3 style={{ fontSize: '1.3rem', marginBottom: '0.5rem' }}>100 Counties Hub</h3>
               <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.5, marginBottom: '1.2rem' }}>
                 View complete itineraries, fast facts, logistics, attractions, and 361 incorporated cities for every county from Alamance to Yancey.
               </p>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: 'var(--accent-amber-light)', fontWeight: 600, fontSize: '0.9rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: '#b45309', fontWeight: 600, fontSize: '0.9rem' }}>
                 Browse All 100 Counties <ArrowRight size={16} />
               </div>
             </div>
@@ -295,13 +301,13 @@ export default function HomePage({ navigate, onToggleSave, isSaved }) {
                 justifyContent: 'center',
                 marginBottom: '1.2rem'
               }}>
-                <Sparkles size={26} color="var(--accent-blue-light)" />
+                <Sparkles size={26} color="#1d4ed8" />
               </div>
               <h3 style={{ fontSize: '1.3rem', marginBottom: '0.5rem' }}>Travel Ideas & Hotspots</h3>
               <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.5, marginBottom: '1.2rem' }}>
                 Coastal beaches, mountain summit hikes, Carowinds theme park, state zoo, and Eastern vs. Lexington BBQ culinary trails.
               </p>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: 'var(--accent-blue-light)', fontWeight: 600, fontSize: '0.9rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: '#1d4ed8', fontWeight: 600, fontSize: '0.9rem' }}>
                 Explore Travel Trails <ArrowRight size={16} />
               </div>
             </div>
@@ -322,13 +328,13 @@ export default function HomePage({ navigate, onToggleSave, isSaved }) {
                 justifyContent: 'center',
                 marginBottom: '1.2rem'
               }}>
-                <History size={26} color="#34d399" />
+                <History size={26} color="#047857" />
               </div>
               <h3 style={{ fontSize: '1.3rem', marginBottom: '0.5rem' }}>NC History & 250th</h3>
               <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.5, marginBottom: '1.2rem' }}>
                 "First in Flight" • "First in Freedom" history, state bird cardinal, flowering dogwood, longleaf pine tree, and Roanoke Lost Colony.
               </p>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: '#34d399', fontWeight: 600, fontSize: '0.9rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: '#047857', fontWeight: 600, fontSize: '0.9rem' }}>
                 View Heritage & Symbols <ArrowRight size={16} />
               </div>
             </div>
@@ -349,13 +355,13 @@ export default function HomePage({ navigate, onToggleSave, isSaved }) {
                 justifyContent: 'center',
                 marginBottom: '1.2rem'
               }}>
-                <Search size={26} color="#f87171" />
+                <Search size={26} color="#b91c1c" />
               </div>
               <h3 style={{ fontSize: '1.3rem', marginBottom: '0.5rem' }}>Directory Search Engine</h3>
               <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.5, marginBottom: '1.2rem' }}>
                 Search and filter over 600+ verified North Carolina attractions, luxury resorts, beach hotels, and top-rated restaurants.
               </p>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: '#f87171', fontWeight: 600, fontSize: '0.9rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: '#b91c1c', fontWeight: 600, fontSize: '0.9rem' }}>
                 Launch Search Engine <ArrowRight size={16} />
               </div>
             </div>
@@ -380,7 +386,7 @@ export default function HomePage({ navigate, onToggleSave, isSaved }) {
 
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
             gap: '1.5rem'
           }}>
             {featuredHotspots.map((item) => {
@@ -403,7 +409,7 @@ export default function HomePage({ navigate, onToggleSave, isSaved }) {
                       </button>
                     </div>
                     <h3 style={{ fontSize: '1.25rem', marginBottom: '0.5rem' }}>{item.title}</h3>
-                    <div style={{ fontSize: '0.85rem', color: 'var(--accent-amber-light)', display: 'flex', alignItems: 'center', gap: '0.3rem', marginBottom: '0.75rem' }}>
+                    <div style={{ fontSize: '0.85rem', color: '#b45309', display: 'flex', alignItems: 'center', gap: '0.3rem', marginBottom: '0.75rem' }}>
                       <MapPin size={14} /> {item.city}, {item.county} County
                     </div>
                     <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.5, marginBottom: '1.25rem' }}>
@@ -414,7 +420,7 @@ export default function HomePage({ navigate, onToggleSave, isSaved }) {
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '1rem', borderTop: '1px solid rgba(255,255,255,0.08)' }}>
                     <button
                       onClick={() => navigate(`/counties/${item.county.toLowerCase().replace(/\s+/g, '-')}-county`)}
-                      style={{ fontSize: '0.85rem', color: 'var(--accent-blue-light)', fontWeight: 600 }}
+                      style={{ fontSize: '0.85rem', color: '#1d4ed8', fontWeight: 600 }}
                     >
                       View County Page
                     </button>
