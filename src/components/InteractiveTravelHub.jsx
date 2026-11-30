@@ -187,7 +187,7 @@ export default function InteractiveTravelHub({ navigate }) {
         </div>
 
         {/* 2. TripAdvisor Top-Rated & NC Tripping Guides Grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '1.5rem', marginBottom: '2rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '1.5rem', marginBottom: '2rem' }}>
           {/* TripAdvisor Style Reviews */}
           <div className="glass-card" style={{ padding: '1.75rem', borderTop: '4px solid #00aa6c' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
