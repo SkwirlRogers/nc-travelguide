@@ -586,9 +586,11 @@ footer a { color: var(--accent-blue-dark); }
  * generated welcome picture, SHA-256 8ed9d278...). WelcomeIntro.jsx decodes
  * it to the identical bytes and shows it whole. Nothing here redraws it:
  * no HTML silhouette, no city labels, no shields — they are all in the
- * picture. Only one overlay sits on top of it: "Travel Guide" under the
- * "Welcome to North Carolina" line. The gold "Ready to Travel" button is
- * BELOW the picture, in normal flow — never overlaid on it.
+ * picture. Two overlays sit on top of it: "Travel Guide" under the
+ * "Welcome to North Carolina" line, and the gold "Ready to Travel"
+ * button dead centre of the brown silhouette (left 50%, top 37%),
+ * per Skwirl 2026-11-30 — she wants it in the centre of the
+ * silhouette, not below the picture.
  *
  * Layout (fixed 2026-11-30 after a live browser check at 3:26 PM EST):
  * - FULL-BLEED: the frame is 100% of the viewport width, no max-width, no
@@ -604,10 +606,11 @@ footer a { color: var(--accent-blue-dark); }
  *   picture's "Welcome to North Carolina" line and the top edge of the
  *   brown silhouette — it was at 17.4%, overlapping the silhouette's top
  *   edge (gold on brown).
- * - "Ready to Travel" below the picture covers nothing: the old button
- *   at top 37% covered almost all of the Triad label (only "...alem" of
- *   Winston-Salem showed) and covered I-40 completely, plus the middle
- *   of the S-curve road. The Triad label and I-40 are now fully visible. */
+ * - "Ready to Travel" dead centre of the silhouette (left 50%,
+ *   top 37% of the frame), compact but tappable, per Skwirl 2026-11-30.
+ *   At centre it does sit over part of the Triad label / I-40 area —
+ *   that is her call, not a bug: she wants the button in the centre of
+ *   the silhouette. "Continue to the guide" stays below the picture. */
 .nc-pic-welcome {
   position: fixed; inset: 0; z-index: 9999; overflow-y: auto; overflow-x: clip;
   background: #4b9cd3;
@@ -628,10 +631,11 @@ footer a { color: var(--accent-blue-dark); }
 }
 .nc-pic-actions { padding: 1.25rem 1rem 1.75rem; }
 .nc-pic-ready {
+  position: absolute; left: 50%; top: 37%; transform: translate(-50%, -50%); z-index: 2;
   display: inline-block;
   background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #000;
-  font-weight: 800; padding: 0.95rem 2.4rem; border-radius: 999px;
-  font-size: clamp(1rem, 2.5vw, 1.35rem);
+  font-weight: 800; padding: 0.7rem 1.6rem; border-radius: 999px;
+  font-size: clamp(0.95rem, 2.2vw, 1.2rem);
   box-shadow: 0 6px 20px rgba(0,0,0,0.45); cursor: pointer; border: none; white-space: nowrap;
 }
 .nc-pic-ready:hover { background: linear-gradient(135deg, #fde68a, #fbbf24); }
