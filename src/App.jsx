@@ -8,6 +8,7 @@ const RegionsPage = lazy(() => import('./pages/RegionsPage'));
 const CountiesPage = lazy(() => import('./pages/CountiesPage'));
 const CountyDetailPage = lazy(() => import('./pages/CountyDetailPage'));
 const HistoryPage = lazy(() => import('./pages/HistoryPage'));
+const TexasHistoryPage = lazy(() => import('./pages/TexasHistoryPage'));
 const TravelIdeasPage = lazy(() => import('./pages/TravelIdeasPage'));
 const ExperiencesPage = lazy(() => import('./pages/ExperiencesPage'));
 const TownDetailPage = lazy(() => import('./pages/TownDetailPage'));
@@ -77,6 +78,13 @@ export default function App() {
         type: "CollectionPage",
         about: "North Carolina history, historic places, and regional heritage",
         keywords: ["North Carolina history", "North Carolina heritage", "historic places", "archival photographs", "primary sources"]
+      },
+      "/history/texas": {
+        title: "Texas: The Hidden History Behind the Tiny Star | NC Travel Guide",
+        description: "The tiny Texas on the North Carolina welcome screen opens a hidden-history doorway: Indigenous Texas, Spanish missions, Mexican Texas, the Republic of Texas, and Texas as a leading state of the South.",
+        type: "WebPage",
+        about: "Texas hidden history, pre-American territory, and the American South",
+        keywords: ["Texas hidden history", "Republic of Texas", "Indigenous Texas", "leading states of the South"]
       },
       "/travel-ideas": {
         title: "North Carolina Travel Ideas & Itineraries | NC Travel Guide",
@@ -340,6 +348,12 @@ export default function App() {
           />
         );
       }
+    }
+
+    // 3.5 Texas hidden-history doorway (from the tiny Texas on the
+    // welcome picture). Checked before the /history branch below.
+    if (path === '/history/texas') {
+      return <TexasHistoryPage navigate={navigate} />;
     }
 
     // 4. NC History Page
