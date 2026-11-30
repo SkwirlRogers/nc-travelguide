@@ -93,14 +93,14 @@
   {
     "Sub-Region": "Yadkin Valley",
     "Slug": "yadkin-valley",
-    "Region": "Mountain-Central Piedmont",
+    "Region": "Mountain",
     "Major Cities": "Mount Airy, Elkin",
     "Tourism Website": "https://www.yadkinvalley.org"
   },
   {
     "Sub-Region": "Uwharrie Lakes",
     "Slug": "uwharrie-lakes",
-    "Region": "Piedmont-Mountain",
+    "Region": "Central Piedmont",
     "Major Cities": "Troy, Albemarle",
     "Tourism Website": "https://www.discoveruwharrie.com"
   },

@@ -1,15 +1,6 @@
 {
   "schema_version": "1.0",
-  "cross_region_labels": {
-    "Mountain-Central Piedmont": [
-      "Mountains",
-      "Central Piedmont"
-    ],
-    "Piedmont-Mountain": [
-      "Central Piedmont",
-      "Mountains"
-    ]
-  },
+  "cross_region_labels": {},
   "macro_regions": [
     {
       "name": "Mountains",
@@ -18,9 +9,7 @@
         "Mountain"
       ],
       "subregion_source_labels": [
-        "Mountain",
-        "Mountain-Central Piedmont",
-        "Piedmont-Mountain"
+        "Mountain"
       ],
       "sub_regions": [
         "Blue Ridge Mountains",
@@ -40,9 +29,7 @@
         "Central Piedmont"
       ],
       "subregion_source_labels": [
-        "Central Piedmont",
-        "Mountain-Central Piedmont",
-        "Piedmont-Mountain"
+        "Central Piedmont"
       ],
       "sub_regions": [
         "The Triangle",
@@ -50,7 +37,6 @@
         "The Triad",
         "Lake Norman Region",
         "Research Triangle Park",
-        "Yadkin Valley",
         "Uwharrie Lakes"
       ],
       "description": "North Carolina's central urban and cultural corridor, including research, finance, education, manufacturing, and major city destinations.",

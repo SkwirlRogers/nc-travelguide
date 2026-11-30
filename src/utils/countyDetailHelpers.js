@@ -13,10 +13,17 @@ const belongsToCounty = (reference, county) => String(reference || "").split("/"
 
 export { formatNumber };
 
+// Slugs that changed after launch keep working: old links redirect in
+// spirit by resolving to the current county (e.g. the old "newhanover-county"
+// slug from when the atlas spelled it "NewHanover County").
+const LEGACY_SLUGS = {
+  'newhanover-county': 'new-hanover-county'
+};
+
 // Get single county details by slug or name
 export function getCountyDetails(slugOrName) {
   const allCounties = getAllCounties();
-  const targetSlug = makeSlug(slugOrName);
+  const targetSlug = LEGACY_SLUGS[makeSlug(slugOrName)] || makeSlug(slugOrName);
   
   const county = allCounties.find(c => 
     c.slug === targetSlug || 

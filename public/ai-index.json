@@ -189,7 +189,7 @@
     {
       "name": "Catawba County",
       "slug": "catawba-county",
-      "region": "Mountain-Central Piedmont",
+      "region": "Mountain",
       "sub_region": "Yadkin Valley",
       "url": "https://nctravelguide.us.mw/counties/catawba-county",
       "tourism_website": "https://www.catawbacountync.gov"
@@ -541,7 +541,7 @@
     {
       "name": "Montgomery County",
       "slug": "montgomery-county",
-      "region": "Piedmont-Mountain",
+      "region": "Central Piedmont",
       "sub_region": "Uwharrie Lakes",
       "url": "https://nctravelguide.us.mw/counties/montgomery-county",
       "tourism_website": "https://www.montgomerycountync.com"
@@ -563,11 +563,11 @@
       "tourism_website": "https://www.nashcountync.gov"
     },
     {
-      "name": "NewHanover County",
-      "slug": "newhanover-county",
+      "name": "New Hanover County",
+      "slug": "new-hanover-county",
       "region": "Atlantic Coastal",
       "sub_region": "Cape Fear Coast",
-      "url": "https://nctravelguide.us.mw/counties/newhanover-county",
+      "url": "https://nctravelguide.us.mw/counties/new-hanover-county",
       "tourism_website": "https://www.nhcgov.com"
     },
     {
@@ -733,7 +733,7 @@
     {
       "name": "Surry County",
       "slug": "surry-county",
-      "region": "Mountain-Central Piedmont",
+      "region": "Mountain",
       "sub_region": "Yadkin Valley",
       "url": "https://nctravelguide.us.mw/counties/surry-county",
       "tourism_website": "https://www.co.surry.nc.us"
@@ -837,7 +837,7 @@
     {
       "name": "Yadkin County",
       "slug": "yadkin-county",
-      "region": "Mountain-Central Piedmont",
+      "region": "Mountain",
       "sub_region": "Yadkin Valley",
       "url": "https://nctravelguide.us.mw/counties/yadkin-county",
       "tourism_website": "https://www.yadkincountync.gov"
@@ -864,12 +864,12 @@
       "url": "https://nctravelguide.us.mw/counties/dare-county/history",
       "records": [
         {
-          "period": "1584–1590",
+          "period": "1584\u20131590",
           "title": "Roanoke Island and the English colonial expeditions",
           "source": "https://www.nps.gov/fora/learn/historyculture/the-lost-colony.htm"
         },
         {
-          "period": "1862–1867",
+          "period": "1862\u20131867",
           "title": "Roanoke Island Freedmen's Colony",
           "source": "https://www.nps.gov/articles/the-freedmen-s-colony-on-roanoke-island.htm"
         }

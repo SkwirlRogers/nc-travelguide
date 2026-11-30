@@ -64,7 +64,10 @@ export default function HomePage({ navigate, onToggleSave, isSaved }) {
             textShadow: '0 4px 30px rgba(0,0,0,0.9)'
           }}>
             Discover the Tar Heel State: <br />
-            <span className="text-gradient-amber">From the Blue Ridge to the Outer Banks</span>
+            {/* 2026-11-30: the dark amber gradient text was unreadable over the
+                dark autumn photo, so this line is solid bright amber with a
+                hard shadow. Words unchanged. */}
+            <span style={{ color: '#fbbf24', textShadow: '0 2px 18px rgba(0,0,0,0.95), 0 0 42px rgba(0,0,0,0.65)' }}>From the Blue Ridge to the Outer Banks</span>
           </h1>
 
           <p style={{
@@ -121,18 +124,19 @@ export default function HomePage({ navigate, onToggleSave, isSaved }) {
             border: '1px solid rgba(245, 158, 11, 0.4)',
             boxShadow: 'var(--shadow-lg), 0 0 30px rgba(245, 158, 11, 0.2)'
           }}>
-            <div style={{ display: 'flex', alignItems: 'center', flex: 1, paddingLeft: '0.75rem', gap: '0.5rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', flex: 1, minWidth: 0, paddingLeft: '0.75rem', gap: '0.5rem' }}>
               <Search size={22} color="var(--accent-amber)" />
               <input
                 id="homepage-search"
                 name="query"
                 autoComplete="off"
                 type="text"
-                placeholder="Search counties (e.g. Wake, Dare, Buncombe) or attractions (Biltmore, Cape Hatteras)..."
+                placeholder="Search counties or attractions — try Wake, Dare, Biltmore…"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 style={{
                   width: '100%',
+                  minWidth: 0,
                   background: 'transparent',
                   border: 'none',
                   outline: 'none',
@@ -142,7 +146,7 @@ export default function HomePage({ navigate, onToggleSave, isSaved }) {
                 }}
               />
             </div>
-            <button type="submit" className="btn btn-primary" style={{ borderRadius: 'var(--radius-md)', padding: '0.8rem 1.5rem' }}>
+            <button type="submit" className="btn btn-primary" style={{ borderRadius: 'var(--radius-md)', padding: '0.8rem 1.5rem', flexShrink: 0, whiteSpace: 'nowrap' }}>
               Search NC <ArrowRight size={18} />
             </button>
           </form>

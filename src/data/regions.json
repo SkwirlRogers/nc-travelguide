@@ -91,14 +91,14 @@
     "Tourism Website": "https://www.homeofgolf.com"
   },
   {
-    "Region": "Mountain-Central Piedmont",
+    "Region": "Mountain",
     "Slug": "mountain-central-piedmont",
     "Sub-Region": "Yadkin Valley",
     "Major Cities": "Mount Airy, Elkin",
     "Tourism Website": "https://www.yadkinvalley.org"
   },
   {
-    "Region": "Piedmont-Mountain",
+    "Region": "Central Piedmont",
     "Slug": "piedmont-mountain",
     "Sub-Region": "Uwharrie Lakes",
     "Major Cities": "Troy, Albemarle",

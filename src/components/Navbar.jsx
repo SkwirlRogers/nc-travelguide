@@ -65,7 +65,7 @@ export default function Navbar({ currentPath, navigate, savedItemsCount, onOpenS
         </div>
 
         {/* Desktop Navigation Links */}
-        <nav style={{ display: 'none', gap: '0.5rem', alignItems: 'center' }} className="desktop-nav">
+        <nav style={{ display: 'none', gap: '0.35rem', alignItems: 'center', flexShrink: 0 }} className="desktop-nav">
           {navLinks.map((link) => {
             const Icon = link.icon;
             const isActive = currentPath === link.path || (link.path !== '/' && currentPath.startsWith(link.path));
@@ -77,10 +77,12 @@ export default function Navbar({ currentPath, navigate, savedItemsCount, onOpenS
                   display: 'flex',
                   alignItems: 'center',
                   gap: '0.4rem',
-                  padding: '0.55rem 0.95rem',
+                  padding: '0.55rem 0.75rem',
                   borderRadius: 'var(--radius-sm)',
-                  fontSize: '0.9rem',
+                  fontSize: '0.87rem',
                   fontWeight: isActive ? 700 : 500,
+                  whiteSpace: 'nowrap',
+                  flexShrink: 0,
                   color: isActive ? 'var(--accent-amber-dark)' : 'var(--text-secondary)',
                   background: isActive ? 'rgba(245, 158, 11, 0.12)' : 'transparent',
                   border: isActive ? '1px solid rgba(245, 158, 11, 0.3)' : '1px solid transparent',
@@ -194,6 +196,12 @@ export default function Navbar({ currentPath, navigate, savedItemsCount, onOpenS
         @media (min-width: 900px) {
           .desktop-nav { display: flex !important; }
           .mobile-menu-btn { display: none !important; }
+          /* 2026-11-30: nav labels wrapped to two lines even at 1920px.
+             The header container is wider than the page container so all
+             seven labels fit on one line; buttons never wrap or shrink. */
+          .nc-header-inner { max-width: 1440px !important; }
+          .desktop-nav button { white-space: nowrap !important; flex-shrink: 0 !important; }
+          .nc-brand-title, .nc-brand-tagline { white-space: nowrap; }
         }
       `}</style>
     </header>

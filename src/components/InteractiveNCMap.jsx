@@ -106,7 +106,7 @@ export default function InteractiveNCMap({ navigate, compact = false }) {
             <div className="nc-atlas-legend">
               {REGIONS.map((region) => <span key={region}><i style={{ background: REGION_COLORS[region] }} />{region}</span>)}
             </div>
-            <div className="nc-atlas-source">County boundary geometry: North Carolina Geodetic Survey / NC OneMap ArcGIS service</div>
+            <div className="nc-atlas-source">County boundary geometry: North Carolina Geodetic Survey / NC OneMap — simplified local copy (live service as fallback)</div>
           </div>
 
           <aside className="nc-atlas-results">
