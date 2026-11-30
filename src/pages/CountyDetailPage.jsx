@@ -47,26 +47,26 @@ export default function CountyDetailPage({ countySlug, subTab = 'guides', naviga
       }}>
         <div className="container">
           {/* Breadcrumb Navigation */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.85rem', color: 'var(--text-secondary)', marginBottom: '1.5rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.85rem', color: 'rgba(255,255,255,0.85)', marginBottom: '1.5rem' }}>
             <button onClick={() => navigate('/counties')} style={{ color: 'var(--accent-amber-light)', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
               <ArrowLeft size={14} /> All 100 NC Counties
             </button>
             <span>/</span>
             <span>{county.Region}</span>
             <span>/</span>
-            <span style={{ color: 'var(--text-primary)', fontWeight: 600 }}>{county.County} Viewpoint</span>
+            <span style={{ color: '#ffffff', fontWeight: 600 }}>{county.County} Viewpoint</span>
           </div>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: '1.5rem' }}>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.75rem' }}>
-                <span className="badge badge-amber">{county.Region}</span>
-                {county['Sub-Region'] && <span className="badge badge-blue">{county['Sub-Region']}</span>}
+                <span className="badge badge-amber" style={{ color: '#fde68a' }}>{county.Region}</span>
+                {county['Sub-Region'] && <span className="badge badge-blue" style={{ color: '#bfdbfe' }}>{county['Sub-Region']}</span>}
               </div>
-              <h1 style={{ fontSize: 'clamp(2.2rem, 4vw, 3.2rem)', fontWeight: 800, marginBottom: '0.5rem' }}>
+              <h1 style={{ fontSize: 'clamp(2.2rem, 4vw, 3.2rem)', fontWeight: 800, marginBottom: '0.5rem', color: '#ffffff' }}>
                 {county.County} <span className="text-gradient-amber">Travel Guide</span>
               </h1>
-              <p style={{ color: 'var(--text-secondary)', fontSize: '1.1rem', maxWidth: '650px' }}>
+              <p style={{ color: 'rgba(255,255,255,0.9)', fontSize: '1.1rem', maxWidth: '650px' }}>
                 Major Hubs: <strong>{county['Major Cities'] || 'Incorporated Towns'}</strong> • Sourced population: <strong>{formatNumber(county.Population)}</strong>
               </p>
             </div>
@@ -164,7 +164,7 @@ export default function CountyDetailPage({ countySlug, subTab = 'guides', naviga
                 </div>
                 <div>
                   <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>REGION</div>
-                  <div style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--accent-amber-light)', marginTop: '0.2rem' }}>{county.Region}</div>
+                  <div style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--accent-amber-darker)', marginTop: '0.2rem' }}>{county.Region}</div>
                 </div>
                 <div>
                   <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>OFFICIAL POPULATION</div>
@@ -172,7 +172,7 @@ export default function CountyDetailPage({ countySlug, subTab = 'guides', naviga
                 </div>
                 <div>
                   <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>SUB-REGION</div>
-                  <div style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--accent-blue-light)', marginTop: '0.2rem' }}>{county['Sub-Region'] || 'North Carolina'}</div>
+                  <div style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--accent-blue-dark)', marginTop: '0.2rem' }}>{county['Sub-Region'] || 'North Carolina'}</div>
                 </div>
               </div>
 
@@ -185,7 +185,7 @@ export default function CountyDetailPage({ countySlug, subTab = 'guides', naviga
                     <p style={{ color: 'var(--text-secondary)' }}>{itinerary.subtitle}</p>
                   </div>
 
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '1.5rem' }}>
                     {itinerary.days.map((dayItem, dIdx) => (
                       <div
                         key={dIdx}
@@ -202,15 +202,15 @@ export default function CountyDetailPage({ countySlug, subTab = 'guides', naviga
 
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem', fontSize: '0.9rem' }}>
                           <div>
-                            <strong style={{ color: 'var(--accent-amber-light)' }}>🌅 Morning:</strong>
+                            <strong style={{ color: 'var(--accent-amber-darker)' }}>🌅 Morning:</strong>
                             <p style={{ color: 'var(--text-secondary)', marginTop: '0.2rem' }}>{dayItem.morning}</p>
                           </div>
                           <div>
-                            <strong style={{ color: 'var(--accent-blue-light)' }}>☀️ Afternoon:</strong>
+                            <strong style={{ color: 'var(--accent-blue-dark)' }}>☀️ Afternoon:</strong>
                             <p style={{ color: 'var(--text-secondary)', marginTop: '0.2rem' }}>{dayItem.afternoon}</p>
                           </div>
                           <div>
-                            <strong style={{ color: '#34d399' }}>🌙 Evening:</strong>
+                            <strong style={{ color: '#047857' }}>🌙 Evening:</strong>
                             <p style={{ color: 'var(--text-secondary)', marginTop: '0.2rem' }}>{dayItem.evening}</p>
                           </div>
                         </div>
@@ -240,7 +240,7 @@ export default function CountyDetailPage({ countySlug, subTab = 'guides', naviga
                       <span className="badge badge-blue" style={{ marginBottom: '0.65rem' }}>{record.period}</span>
                       <h3 style={{ fontSize: '1.35rem', marginBottom: '0.45rem' }}>{record.title}</h3>
                       <p style={{ color: 'var(--text-secondary)', lineHeight: 1.65, marginBottom: '0.75rem' }}>{record.summary}</p>
-                      <a href={record.source_url} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-blue-light)', fontSize: '0.86rem', fontWeight: 650 }}>
+                      <a href={record.source_url} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-blue-dark)', fontSize: '0.86rem', fontWeight: 650 }}>
                         Source: {record.source_name} <ExternalLink size={13} style={{ verticalAlign: 'middle' }} />
                       </a>
                     </article>
@@ -265,7 +265,7 @@ export default function CountyDetailPage({ countySlug, subTab = 'guides', naviga
                         <figcaption style={{ padding: '1rem' }}>
                           <strong>{asset.title}</strong>
                           <p style={{ color: 'var(--text-secondary)', fontSize: '0.84rem', lineHeight: 1.5, margin: '0.4rem 0' }}>{asset.caption}</p>
-                          <a href={asset.source_url} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-blue-light)', fontSize: '0.8rem', fontWeight: 650 }}>
+                          <a href={asset.source_url} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-blue-dark)', fontSize: '0.8rem', fontWeight: 650 }}>
                             {asset.source_name} collection record <ExternalLink size={12} style={{ verticalAlign: 'middle' }} />
                           </a>
                           <p style={{ color: 'var(--text-muted)', fontSize: '0.72rem', lineHeight: 1.45, marginTop: '0.5rem' }}>{asset.rights_note}</p>
@@ -291,7 +291,7 @@ export default function CountyDetailPage({ countySlug, subTab = 'guides', naviga
 
           {/* TAB 2: VISIT & LOGISTICS */}
           {activeTab === 'visit' && (
-            <div className="animate-fade-in" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.75rem' }}>
+            <div className="animate-fade-in" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '1.75rem' }}>
               <div className="glass-panel" style={{ padding: '1.75rem' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '1rem' }}>
                   <Plane size={24} color="var(--accent-amber)" />
@@ -359,7 +359,7 @@ export default function CountyDetailPage({ countySlug, subTab = 'guides', naviga
                   <p style={{ marginTop: '0.5rem' }}>Browse regional attractions or cities in this county!</p>
                 </div>
               ) : (
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '1.5rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 300px), 1fr))', gap: '1.5rem' }}>
                   {county.attractions.map((item, idx) => {
                     const itemId = `attr-${item.Slug || idx}`;
                     const saved = isSaved(itemId);
@@ -418,13 +418,13 @@ export default function CountyDetailPage({ countySlug, subTab = 'guides', naviga
                   <h4>No municipality records found for {county.County}</h4>
                 </div>
               ) : (
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '1.25rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))', gap: '1.25rem' }}>
                   {county.cities.map((city, idx) => (
                     <div key={idx} className="glass-card" style={{ padding: '1.25rem' }}>
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
                         <h4 style={{ fontSize: '1.2rem', color: 'var(--text-primary)' }}>{city.City}</h4>
                         {city.Population && (
-                          <span style={{ fontSize: '0.78rem', color: 'var(--accent-amber-light)', fontWeight: 600 }}>
+                          <span style={{ fontSize: '0.78rem', color: 'var(--accent-amber-darker)', fontWeight: 600 }}>
                             Pop: {formatNumber(city.Population)}
                           </span>
                         )}
@@ -436,7 +436,7 @@ export default function CountyDetailPage({ countySlug, subTab = 'guides', naviga
                         {city.Slug && (
                           <button
                             onClick={() => navigate('/towns/' + city.Slug)}
-                            style={{ fontSize: '0.82rem', color: 'var(--accent-amber-light)', fontWeight: 700 }}
+                            style={{ fontSize: '0.82rem', color: 'var(--accent-amber-darker)', fontWeight: 700 }}
                           >
                             Open town profile →
                           </button>
@@ -446,7 +446,7 @@ export default function CountyDetailPage({ countySlug, subTab = 'guides', naviga
                             href={city['Tourism Website'].startsWith('http') ? city['Tourism Website'] : 'https://' + city['Tourism Website']}
                             target="_blank"
                             rel="noopener noreferrer"
-                            style={{ fontSize: '0.8rem', color: 'var(--accent-blue-light)', display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}
+                            style={{ fontSize: '0.8rem', color: 'var(--accent-blue-dark)', display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}
                           >
                             Town Portal <ExternalLink size={12} />
                           </a>
@@ -470,7 +470,7 @@ export default function CountyDetailPage({ countySlug, subTab = 'guides', naviga
                 {county.hotels.length === 0 ? (
                   <p style={{ color: 'var(--text-secondary)' }}>No hotel listings currently cataloged directly in this county.</p>
                 ) : (
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '1.25rem' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))', gap: '1.25rem' }}>
                     {county.hotels.map((h, idx) => (
                       <div key={idx} className="glass-card" style={{ padding: '1.25rem' }}>
                         <span className="badge badge-blue" style={{ marginBottom: '0.5rem' }}>{h.Category || 'Lodging'}</span>
@@ -491,7 +491,7 @@ export default function CountyDetailPage({ countySlug, subTab = 'guides', naviga
                 {county.restaurants.length === 0 ? (
                   <p style={{ color: 'var(--text-secondary)' }}>No restaurant listings currently cataloged directly in this county.</p>
                 ) : (
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '1.25rem' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))', gap: '1.25rem' }}>
                     {county.restaurants.map((r, idx) => (
                       <div key={idx} className="glass-card" style={{ padding: '1.25rem' }}>
                         <span className="badge badge-amber" style={{ marginBottom: '0.5rem' }}>{r.Cuisine || 'Dining'}</span>
