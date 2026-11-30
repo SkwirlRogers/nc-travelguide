@@ -15,6 +15,9 @@
 
   --accent-amber: #f59e0b;
   --accent-amber-light: #fbbf24;
+  --accent-amber-dark: #b45309;
+  --accent-amber-darker: #92400e;
+  --accent-blue-dark: #1d4ed8;
   --accent-amber-bg: rgba(245, 158, 11, 0.15);
 
   --accent-blue: #3b82f6;
@@ -118,19 +121,19 @@ button {
 
 /* Gradient Texts */
 .text-gradient-amber {
-  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%);
+  background: linear-gradient(135deg, #92400e 0%, #b45309 50%, #d97706 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .text-gradient-blue {
-  background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .text-gradient-emerald {
-  background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+  background: linear-gradient(135deg, #047857 0%, #059669 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -173,31 +176,31 @@ button {
 
 .badge-amber {
   background: var(--accent-amber-bg);
-  color: var(--accent-amber-light);
+  color: var(--accent-amber-darker);
   border: 1px solid rgba(245, 158, 11, 0.3);
 }
 
 .badge-blue {
   background: var(--accent-blue-bg);
-  color: var(--accent-blue-light);
+  color: var(--accent-blue-dark);
   border: 1px solid rgba(59, 130, 246, 0.3);
 }
 
 .badge-teal {
   background: var(--accent-teal-bg);
-  color: #2dd4bf;
+  color: #0f766e;
   border: 1px solid rgba(20, 184, 166, 0.3);
 }
 
 .badge-emerald {
   background: var(--accent-emerald-bg);
-  color: #34d399;
+  color: #047857;
   border: 1px solid rgba(16, 185, 129, 0.3);
 }
 
 .badge-crimson {
   background: var(--accent-crimson-bg);
-  color: #f87171;
+  color: #b91c1c;
   border: 1px solid rgba(239, 68, 68, 0.3);
 }
 
@@ -227,9 +230,13 @@ button {
 }
 
 .btn-secondary {
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--text-primary);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  /* Dark translucent button: white text stays readable on dark hero photos
+     and on light cards alike (was dark text on a near-transparent white
+     wash over a dark photo: 1.03:1). Inline overrides on light surfaces
+     (e.g. VisitNC section) still win where they are set. */
+  background: rgba(8, 13, 25, 0.62);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.45);
 }
 
 .btn-secondary:hover {
@@ -239,7 +246,7 @@ button {
 
 .btn-outline-amber {
   background: transparent;
-  color: var(--accent-amber-light);
+  color: var(--accent-amber-darker);
   border: 1px solid var(--accent-amber);
 }
 
@@ -340,6 +347,24 @@ body.dark-archive footer button {
 body.dark-archive footer a:hover,
 body.dark-archive footer button:hover {
   color: #e3c58e !important;
+}
+
+body.dark-archive .text-gradient-amber {
+  background: linear-gradient(135deg, #f6d48a 0%, #e3c58e 50%, #c9a66b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+body.dark-archive .text-gradient-blue {
+  background: linear-gradient(135deg, #93c5fd 0%, #60a5fa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+body.dark-archive .text-gradient-emerald {
+  background: linear-gradient(135deg, #6ee7b7 0%, #34d399 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 body.dark-archive .badge-blue,
@@ -535,4 +560,73 @@ body.dark-archive textarea:focus-visible {
   .nc-atlas-heading h2 { font-size: 1.45rem; }
   .nc-atlas-region-filters button { padding: .4rem .58rem; font-size: .72rem; }
   .boot-recovery nav a { flex: 1 1 100%; }
+}
+
+/* ---- 2026-11-30 mobile fixes (audit M1-M3) + welcome intro layer ---- */
+/* M1: shrink the header brand on phones; hide the "Itinerary" wordmark
+   below 480px (heart icon stays); keep the hamburger fully visible. */
+@media (max-width: 600px) {
+  .nc-brand img { width: 36px !important; }
+  .nc-brand-title { font-size: 1.05rem !important; }
+  .nc-brand-tagline { display: none; }
+  .nc-header-inner { height: 64px !important; gap: 0.5rem; }
+  .nc-header-actions { gap: 0.5rem !important; flex-shrink: 0; }
+  .mobile-menu-btn { min-width: 44px; min-height: 44px; flex-shrink: 0; }
+}
+@media (max-width: 480px) {
+  .saved-text { display: none; }
+  .saved-btn { padding: 0.55rem 0.6rem !important; }
+}
+
+/* Footer links sit on a light footer: dark blue, not light blue. */
+footer a { color: var(--accent-blue-dark); }
+
+/* ---- Welcome intro layer (homepage only, overlays the existing page) ---- */
+.nc-welcome {
+  position: fixed; inset: 0; z-index: 1500; overflow-y: auto;
+  background: linear-gradient(180deg, #7cb8e0 0%, #4b9cd3 45%, #3a8bc2 100%);
+  color: #fff;
+}
+.nc-welcome-inner { max-width: 1100px; margin: 0 auto; padding: 1.25rem 1rem 2rem; text-align: center; }
+.nc-welcome-kicker { font-size: 0.72rem; letter-spacing: 0.14em; font-weight: 800; color: #0f2f4d; text-transform: uppercase; }
+.nc-welcome-states { display: flex; flex-wrap: wrap; gap: 0.35rem; justify-content: center; margin: 0.6rem 0 0.9rem; }
+.nc-welcome-states span { background: rgba(255,255,255,0.25); color: #fff; border: 1px solid rgba(255,255,255,0.5); padding: 0.2rem 0.55rem; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
+.nc-welcome-states span.nc-state { background: #fff; color: #7a4a2b; border-color: #7a4a2b; }
+.nc-welcome-title { font-family: var(--font-heading); font-size: clamp(2rem, 6vw, 3.6rem); font-weight: 900; color: #fff; text-shadow: 0 3px 18px rgba(0,0,0,0.35); line-height: 1.05; margin: 0; }
+.nc-welcome-sub { font-family: var(--font-heading); font-size: clamp(1.2rem, 3.4vw, 1.9rem); color: #fde68a; font-weight: 700; margin-top: 0.1rem; }
+.nc-welcome-byline { color: rgba(255,255,255,0.92); font-size: 0.95rem; margin: 0.5rem 0 0; }
+.nc-welcome-captions { display: flex; justify-content: space-between; gap: 1rem; max-width: 1000px; margin: 0.9rem auto 0; color: rgba(255,255,255,0.92); font-size: 0.8rem; font-weight: 600; text-align: left; }
+.nc-welcome-captions span:last-child { text-align: right; }
+.nc-welcome-stage { position: relative; width: 100%; max-width: 1000px; margin: 0.25rem auto 0; aspect-ratio: 1000 / 430; }
+.nc-welcome-stage svg.nc-silhouette { position: absolute; inset: 0; width: 100%; height: 100%; }
+.nc-welcome-city { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; pointer-events: none; z-index: 2; }
+.nc-welcome-city i { width: 7px; height: 7px; border-radius: 50%; background: #fff; border: 1.5px solid #7a4a2b; display: block; }
+.nc-welcome-city em { font-style: normal; font-size: 0.68rem; font-weight: 700; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,0.75); white-space: nowrap; line-height: 1.15; }
+.nc-welcome-city.small em { font-size: 0.6rem; }
+.nc-welcome-shield { position: absolute; transform: translate(-50%, -50%); background: #fff; color: #0f172a; border: 2px solid #0f172a; border-radius: 6px; font-size: 0.62rem; font-weight: 800; padding: 0.1rem 0.3rem; line-height: 1; box-shadow: 0 1px 4px rgba(0,0,0,0.35); z-index: 2; white-space: nowrap; }
+.nc-welcome-speck { position: absolute; width: 6px; height: 6px; border-radius: 50%; z-index: 1; animation: nc-speck-pop 4s ease-in-out infinite; }
+@keyframes nc-speck-pop { 0%, 100% { opacity: 0.25; transform: scale(0.7); } 50% { opacity: 1; transform: scale(1.15); } }
+.nc-welcome-ready { position: absolute; left: 50%; top: 62%; transform: translate(-50%, -50%); background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #000; font-weight: 800; padding: 0.8rem 1.6rem; border-radius: 999px; font-size: 1rem; box-shadow: 0 6px 20px rgba(0,0,0,0.4); z-index: 3; min-height: 48px; }
+.nc-welcome-ready:hover { background: linear-gradient(135deg, #fde68a, #fbbf24); }
+.nc-welcome-caption { font-size: 0.78rem; color: rgba(255,255,255,0.9); margin-top: 0.6rem; }
+.nc-welcome-splash { margin-top: 1.25rem; background: rgba(255,255,255,0.18); border-top: 3px solid rgba(255,255,255,0.5); border-radius: 18px 18px 0 0; padding: 1rem 0.75rem 1.25rem; }
+.nc-welcome-splash h3 { color: #fff; font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; margin: 0 0 0.6rem; }
+.nc-welcome-splash-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; justify-content: center; }
+.nc-welcome-splash-chips span { background: rgba(255,255,255,0.28); color: #fff; border: 1px solid rgba(255,255,255,0.55); padding: 0.2rem 0.55rem; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
+.nc-welcome-splash-chips button { background: #fff; color: #7a4a2b; border: 2px solid #7a4a2b; padding: 0.2rem 0.55rem; border-radius: 999px; font-size: 0.72rem; font-weight: 800; cursor: pointer; }
+.nc-welcome-slogan { font-family: var(--font-heading); font-size: clamp(1.15rem, 3.4vw, 1.7rem); font-weight: 800; color: #fff; margin: 0.85rem 0 0.25rem; }
+.nc-welcome-leader { color: #fde68a; font-weight: 700; }
+.nc-welcome-skip { background: none; color: rgba(255,255,255,0.92); text-decoration: underline; font-size: 0.85rem; margin-top: 0.9rem; cursor: pointer; }
+.nc-welcome-hidden { max-width: 720px; margin: 1rem auto 0; background: rgba(8,13,25,0.55); border: 1px solid rgba(255,255,255,0.4); border-radius: 12px; padding: 1rem; text-align: left; color: #fff; font-size: 0.9rem; line-height: 1.6; }
+@media (max-width: 640px) {
+  .nc-welcome-stage { aspect-ratio: 1000 / 560; }
+  .nc-welcome-city em { font-size: 0.58rem; }
+  .nc-welcome-city.small em { font-size: 0.52rem; }
+  .nc-welcome-shield { font-size: 0.55rem; padding: 0.08rem 0.22rem; }
+  .nc-welcome-ready { padding: 0.7rem 1.2rem; font-size: 0.92rem; top: 60%; }
+  .nc-welcome-inner { padding: 1rem 0.75rem 1.5rem; }
+  .nc-welcome-captions { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nc-welcome-speck { animation: none; }
 }

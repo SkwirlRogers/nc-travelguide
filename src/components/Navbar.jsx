@@ -32,16 +32,16 @@ export default function Navbar({ currentPath, navigate, savedItemsCount, onOpenS
       backdropFilter: 'blur(16px)',
       boxShadow: '0 4px 20px rgba(0,0,0,0.5)'
     }}>
-      <div className="container" style={{
+      <div className="container nc-header-inner" style={{
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
         height: '76px'
       }}>
         {/* Brand Logo */}
-        <div 
+        <div className="nc-brand"
           onClick={() => handleNavClick('/')}
-          style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', cursor: 'pointer' }}
+          style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', cursor: 'pointer', flexShrink: 1, minWidth: 0 }}
         >
           <img 
             src="/images/nc-travel-guide-logo.png" 
@@ -49,7 +49,7 @@ export default function Navbar({ currentPath, navigate, savedItemsCount, onOpenS
             style={{ width: '48px', height: 'auto', borderRadius: '8px' }} 
           />
           <div>
-            <div style={{
+            <div className="nc-brand-title" style={{
               fontFamily: 'var(--font-heading)',
               fontSize: '1.35rem',
               fontWeight: 800,
@@ -58,7 +58,7 @@ export default function Navbar({ currentPath, navigate, savedItemsCount, onOpenS
             }}>
               NC <span className="text-gradient-amber">TravelGuide</span>
             </div>
-            <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', fontWeight: 500 }}>
+            <div className="nc-brand-tagline" style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', fontWeight: 500 }}>
               The Tar Heel State • 100 Counties
             </div>
           </div>
@@ -81,13 +81,13 @@ export default function Navbar({ currentPath, navigate, savedItemsCount, onOpenS
                   borderRadius: 'var(--radius-sm)',
                   fontSize: '0.9rem',
                   fontWeight: isActive ? 700 : 500,
-                  color: isActive ? 'var(--accent-amber-light)' : 'var(--text-secondary)',
+                  color: isActive ? 'var(--accent-amber-dark)' : 'var(--text-secondary)',
                   background: isActive ? 'rgba(245, 158, 11, 0.12)' : 'transparent',
                   border: isActive ? '1px solid rgba(245, 158, 11, 0.3)' : '1px solid transparent',
                   transition: 'all 0.2s ease'
                 }}
               >
-                <Icon size={16} color={isActive ? 'var(--accent-amber-light)' : 'currentColor'} />
+                <Icon size={16} color={isActive ? 'var(--accent-amber-dark)' : 'currentColor'} />
                 {link.label}
               </button>
             );
@@ -95,11 +95,11 @@ export default function Navbar({ currentPath, navigate, savedItemsCount, onOpenS
         </nav>
 
         {/* Action Controls */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+        <div className="nc-header-actions" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
           {/* Saved Itinerary Button */}
           <button
             onClick={onOpenSaved}
-            className="btn btn-secondary"
+            className="btn btn-secondary saved-btn"
             style={{
               padding: '0.55rem 0.95rem',
               fontSize: '0.85rem',
@@ -137,6 +137,9 @@ export default function Navbar({ currentPath, navigate, savedItemsCount, onOpenS
             className="mobile-menu-btn"
             style={{
               padding: '0.5rem',
+              minWidth: '44px',
+              minHeight: '44px',
+              flexShrink: 0,
               color: 'var(--text-primary)',
               borderRadius: 'var(--radius-sm)',
               background: 'rgba(255,255,255,0.08)'
@@ -172,13 +175,13 @@ export default function Navbar({ currentPath, navigate, savedItemsCount, onOpenS
                   borderRadius: 'var(--radius-sm)',
                   fontSize: '1rem',
                   fontWeight: isActive ? 700 : 500,
-                  color: isActive ? 'var(--accent-amber-light)' : 'var(--text-primary)',
+                  color: isActive ? 'var(--accent-amber-light)' : '#e2e8f0',
                   background: isActive ? 'rgba(245, 158, 11, 0.15)' : 'rgba(255, 255, 255, 0.03)',
                   border: isActive ? '1px solid rgba(245, 158, 11, 0.3)' : '1px solid rgba(255,255,255,0.05)',
                   textAlign: 'left'
                 }}
               >
-                <Icon size={20} color={isActive ? 'var(--accent-amber-light)' : 'var(--text-secondary)'} />
+                <Icon size={20} color={isActive ? 'var(--accent-amber-light)' : '#e2e8f0'} />
                 {link.label}
               </button>
             );
