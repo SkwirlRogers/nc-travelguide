@@ -65,6 +65,7 @@
     },
     {
       "name": "Sandhills / Inner Coastal",
+      "shortName": "Sandhills",
       "slug": "sandhills-inner-coastal",
       "direct_region_labels": [
         "Inland-Inner Coastal"

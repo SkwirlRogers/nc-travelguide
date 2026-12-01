@@ -190,13 +190,13 @@ export default function LiveWeatherConditions() {
                   </div>
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.65rem', padding: '0.85rem', background: '#f8fafc', borderRadius: 'var(--radius-sm)', fontSize: '0.875rem' }}>
                     <div><span style={{ color: 'var(--text-muted)' }}>Feels like </span><strong>{weather.feelsLike}°F</strong></div>
-                    <div><span style={{ color: 'var(--text-muted)' }}>High / Low </span><strong>{weather.high}° / {weather.low}°</strong></div>
-                    <div><span style={{ color: 'var(--text-muted)' }}>Wind </span><strong>{weather.wind} mph {weather.windDirection}</strong></div>
+                    <div><span style={{ color: 'var(--text-muted)' }}>High / Low </span><strong style={{ whiteSpace: 'nowrap' }}>{weather.high}° / {weather.low}°</strong></div>
+                    <div><span style={{ color: 'var(--text-muted)' }}>Wind </span><strong style={{ whiteSpace: 'nowrap' }}>{weather.wind} mph {weather.windDirection}</strong></div>
                     <div><span style={{ color: 'var(--text-muted)' }}>Gusts </span><strong>{weather.gusts} mph</strong></div>
                     <div><span style={{ color: 'var(--text-muted)' }}>Humidity </span><strong>{weather.humidity}%</strong></div>
                     <div><span style={{ color: 'var(--text-muted)' }}>Rain chance today </span><strong>{weather.rainChance == null ? '—' : weather.rainChance + '%'}</strong></div>
-                    <div><span style={{ color: 'var(--text-muted)' }}>Sunrise </span><strong>{formatTime(weather.sunrise)}</strong></div>
-                    <div><span style={{ color: 'var(--text-muted)' }}>Sunset </span><strong>{formatTime(weather.sunset)}</strong></div>
+                    <div><span style={{ color: 'var(--text-muted)' }}>Sunrise </span><strong style={{ whiteSpace: 'nowrap' }}>{formatTime(weather.sunrise)}</strong></div>
+                    <div><span style={{ color: 'var(--text-muted)' }}>Sunset </span><strong style={{ whiteSpace: 'nowrap' }}>{formatTime(weather.sunset)}</strong></div>
                   </div>
                   <div style={{ marginTop: '0.8rem', fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
                     <MapPin size={12} style={{ display: 'inline', verticalAlign: 'middle' }} /> Observation: {formatTime(weather.observedAt)}

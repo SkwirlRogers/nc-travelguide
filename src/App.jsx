@@ -15,6 +15,17 @@ const TownDetailPage = lazy(() => import('./pages/TownDetailPage'));
 const TownDirectoryPage = lazy(() => import('./pages/TownDirectoryPage'));
 const AttractionDetailPage = lazy(() => import('./pages/AttractionDetailPage'));
 
+function RouteScrollReset() {
+  useEffect(() => {
+    const root = document.documentElement;
+    const previousBehavior = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    window.scrollTo(0, 0);
+    root.style.scrollBehavior = previousBehavior;
+  }, []);
+  return null;
+}
+
 export default function App() {
   const [currentPath, setCurrentPath] = useState(window.location.pathname);
   const [searchParams, setSearchParams] = useState(new URLSearchParams(window.location.search));
@@ -37,6 +48,12 @@ export default function App() {
       console.error(e);
     }
   }, [savedItems]);
+
+  useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+  }, []);
 
   // Apply an archive-only visual theme without changing the rest of the travel guide.
   useEffect(() => {
@@ -414,6 +431,7 @@ export default function App() {
             Loading this guide section…
           </div>
         }>
+          <RouteScrollReset key={currentPath} />
           {renderPage()}
         </Suspense>
       </main>

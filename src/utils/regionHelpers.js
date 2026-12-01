@@ -16,6 +16,7 @@ export function getCountyMacroRegions(county) {
 export function getMacroRegions() {
   return macroRegionData.macro_regions.map((region) => ({
     name: region.name,
+    shortName: region.shortName,
     slug: region.slug,
     sourceRegions: region.subregion_source_labels,
     subRegions: region.sub_regions,

@@ -214,7 +214,7 @@ export default function LiveTravelConditions() {
             {tides.map(station => (
               <div key={station.id} style={{ padding: '0.8rem 0', borderTop: '1px solid rgba(0,0,0,0.08)' }}>
                 <strong style={{ color: 'var(--text-primary)', fontSize: '0.9rem' }}>{station.name}</strong>
-                <div style={{ fontSize: '0.875rem', color: 'var(--text-secondary)' }}>{station.area} · NOAA station {station.id} · local station time · feet · MLLW datum</div>
+                <div style={{ fontSize: '0.8rem', lineHeight: 1.55, color: 'var(--text-secondary)' }}>{station.area} · NOAA station {station.id} · local station time · feet · MLLW datum</div>
                 {station.predictions.length ? (
                   <div style={{ overflowX: 'auto', marginTop: '0.55rem' }}>
                     <table aria-label={`High and low tide predictions for ${station.name}`} style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.875rem', textAlign: 'left' }}>
@@ -251,7 +251,7 @@ export default function LiveTravelConditions() {
               Official NCDOT dashboard showing current traveler-information incidents. The dashboard is hosted by ArcGIS and may load separately from this guide.
             </p>
           </div>
-          <div style={{ width: '100%', maxWidth: '100%', minWidth: 0, borderRadius: '14px', overflowX: 'auto', overflowY: 'hidden', border: '1px solid rgba(0,0,0,0.14)', background: '#fff' }}>
+          <div className="drivenc-dashboard-embed" style={{ width: '100%', maxWidth: '100%', minWidth: 0, borderRadius: '14px', overflowX: 'auto', overflowY: 'hidden', border: '1px solid rgba(0,0,0,0.14)', background: '#fff' }}>
             <iframe
               title="Official NCDOT DriveNC and TIMS current incidents dashboard"
               src="https://ncdot.maps.arcgis.com/apps/dashboards/index.html#/d16841a31ea3487f803384f7233c6d53"
@@ -266,6 +266,7 @@ export default function LiveTravelConditions() {
               style={{ display: 'block', width: '100%', minWidth: '500px', height: 'min(72vh, 760px)', minHeight: '480px', border: 0 }}
             />
           </div>
+          <p className="drivenc-mobile-note">The full interactive NCDOT map is best viewed on a larger screen. Current road incidents and reported closures are listed above; use the official links below for the complete live map.</p>
           <p style={{ display: 'flex', justifyContent: 'center', gap: '0.8rem', flexWrap: 'wrap', marginTop: '0.7rem', fontSize: '0.875rem' }}>
             <a href="https://ncdot.maps.arcgis.com/apps/dashboards/index.html#/d16841a31ea3487f803384f7233c6d53" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-blue-light)', fontWeight: 600, display: 'inline-flex', alignItems: 'center', minHeight: '44px', padding: '0.5rem 0.75rem' }}>Open full NCDOT dashboard <ExternalLink size={13} style={{ verticalAlign: 'middle' }} /></a>
             <a href="https://drivenc.gov" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-blue-light)', fontWeight: 600, display: 'inline-flex', alignItems: 'center', minHeight: '44px', padding: '0.5rem 0.75rem' }}>Open DriveNC.gov <ExternalLink size={13} style={{ verticalAlign: 'middle' }} /></a>

@@ -49,7 +49,7 @@ export default function HomePage({ navigate, onToggleSave, isSaved }) {
       }}>
         <div className="container" style={{ textAlign: 'center', maxWidth: '900px', position: 'relative', zIndex: 2 }}>
           {/* Badge Tagline */}
-          <div className="badge badge-amber" style={{ marginBottom: '1.5rem', padding: '0.4rem 1rem', fontSize: '0.85rem', color: '#fde68a', background: 'rgba(245,158,11,0.25)', borderColor: 'rgba(251,191,36,0.5)' }}>
+          <div className="badge badge-amber nc-slogan" style={{ marginBottom: '1.5rem', padding: '0.4rem 1rem', fontSize: '0.85rem', color: '#fde68a', background: 'rgba(245,158,11,0.25)', borderColor: 'rgba(251,191,36,0.5)' }}>
             <TreePine size={16} /> You're Coming Home and we're going to keep it that way.
           </div>
 
@@ -216,10 +216,11 @@ export default function HomePage({ navigate, onToggleSave, isSaved }) {
                   padding: '1rem',
                   display: 'flex',
                   alignItems: 'flex-start',
-                  justifyContent: 'space-between'
+                  justifyContent: 'space-between',
+                  gap: '0.5rem'
                 }}>
-                  <span className="badge badge-amber">{region.name}</span>
-                  <span style={{ fontSize: '0.8rem', color: '#fff', background: 'rgba(0,0,0,0.6)', padding: '0.2rem 0.6rem', borderRadius: '12px' }}>
+                  <span className="badge badge-amber" style={{ minWidth: 0, flexShrink: 1 }}>{region.shortName || region.name}</span>
+                  <span style={{ fontSize: '0.8rem', color: '#fff', background: 'rgba(0,0,0,0.6)', padding: '0.2rem 0.6rem', borderRadius: '12px', whiteSpace: 'nowrap', flexShrink: 0 }}>
                     {region.countiesCount} Counties
                   </span>
                 </div>

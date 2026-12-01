@@ -187,6 +187,40 @@ button {
   text-transform: uppercase;
 }
 
+.nc-slogan {
+  background-image: linear-gradient(110deg, transparent 0%, rgba(255, 230, 150, 0.08) 35%, rgba(255, 239, 190, 0.48) 50%, rgba(255, 230, 150, 0.08) 65%, transparent 100%);
+  background-size: 220% 100%;
+  background-position: 100% 0;
+  animation: nc-slogan-shimmer 5s ease-in-out infinite, nc-slogan-glow 5s ease-in-out infinite;
+}
+
+@keyframes nc-slogan-shimmer {
+  0%, 100% { background-position: 100% 0; }
+  50% { background-position: 0% 0; }
+}
+
+@keyframes nc-slogan-glow {
+  0%, 100% { box-shadow: 0 0 0 rgba(251, 191, 36, 0); }
+  50% { box-shadow: 0 0 16px rgba(251, 191, 36, 0.42); }
+}
+
+.drivenc-mobile-note { display: none; }
+
+@media (max-width: 639px) {
+  .drivenc-dashboard-embed { display: none; }
+  .drivenc-mobile-note {
+    display: block;
+    margin: 0.75rem 0 0;
+    padding: 0.9rem 1rem;
+    border-radius: 10px;
+    background: rgba(15, 23, 42, 0.06);
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    line-height: 1.55;
+    text-align: center;
+  }
+}
+
 .badge-amber {
   background: var(--accent-amber-bg);
   color: var(--accent-amber-darker);
