@@ -147,10 +147,10 @@ export default function LiveTravelConditions() {
         </div>
 
         <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '0.8rem', flexWrap: 'wrap', marginBottom: '1.3rem' }}>
-          <span style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
+          <span style={{ fontSize: '0.875rem', color: 'var(--text-secondary)' }}>
             {updatedAt ? 'Checked ' + updatedAt.toLocaleTimeString() : 'Waiting for first update'}
           </span>
-          <button type="button" className="btn btn-secondary" onClick={refresh} disabled={refreshing} style={{ padding: '0.45rem 0.8rem', fontSize: '0.82rem' }}>
+          <button type="button" className="btn btn-secondary" onClick={refresh} disabled={refreshing} style={{ padding: '0.45rem 0.8rem', fontSize: '0.875rem' }}>
             <RefreshCw size={14} className={refreshing ? 'animate-spin' : ''} /> Refresh feeds
           </button>
         </div>
@@ -163,7 +163,7 @@ export default function LiveTravelConditions() {
             </div>
             {roadStatus === 'loaded' && (
               <>
-                <p style={{ color: 'var(--text-secondary)', fontSize: '0.82rem', marginBottom: '0.9rem' }}>
+                <p style={{ color: 'var(--text-secondary)', fontSize: '0.875rem', marginBottom: '0.9rem' }}>
                   {closures.length} reported full or road-condition closures in the returned feed. The feed can include incidents across the state.
                 </p>
                 {incidents.length ? incidents.slice(0, 6).map(item => (
@@ -172,22 +172,22 @@ export default function LiveTravelConditions() {
                       <strong style={{ color: 'var(--text-primary)', fontSize: '0.9rem' }}>{item.road || item.type}</strong>
                       <span className="badge badge-amber">{item.fullClosure ? 'Full closure' : 'Travel notice'}</span>
                     </div>
-                    <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', marginTop: '0.25rem' }}>
+                    <div style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', marginTop: '0.25rem' }}>
                       {[item.county && item.county + ' County', item.direction, item.location].filter(Boolean).join(' · ')}
                     </div>
-                    {item.reason && <p style={{ fontSize: '0.82rem', margin: '0.35rem 0', color: 'var(--text-secondary)' }}>{item.reason}</p>}
-                    {item.condition && <div style={{ fontSize: '0.78rem', fontWeight: 650 }}>{item.condition}{item.fullClosure ? ' · Full closure' : ''}</div>}
-                    {item.detour && <div style={{ fontSize: '0.78rem', marginTop: '0.25rem' }}>Detour: {item.detour}</div>}
+                    {item.reason && <p style={{ fontSize: '0.875rem', margin: '0.35rem 0', color: 'var(--text-secondary)' }}>{item.reason}</p>}
+                    {item.condition && <div style={{ fontSize: '0.875rem', fontWeight: 650 }}>{item.condition}{item.fullClosure ? ' · Full closure' : ''}</div>}
+                    {item.detour && <div style={{ fontSize: '0.875rem', marginTop: '0.25rem' }}>Detour: {item.detour}</div>}
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.6rem', marginTop: '0.35rem' }}>
                       <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}><Clock3 size={12} style={{ verticalAlign: 'middle' }} /> {readableDate(item.updated)}</span>
-                      <a href={item.link} target="_blank" rel="noopener noreferrer" style={{ fontSize: '0.76rem', color: 'var(--accent-blue-light)' }}>DriveNC details <ExternalLink size={12} style={{ verticalAlign: 'middle' }} /></a>
+                      <a href={item.link} target="_blank" rel="noopener noreferrer" style={{ fontSize: '0.875rem', color: 'var(--accent-blue-light)', display: 'inline-flex', alignItems: 'center', minHeight: '44px', padding: '0.5rem 0.75rem' }}>DriveNC details <ExternalLink size={12} style={{ verticalAlign: 'middle' }} /></a>
                     </div>
                   </div>
-                )) : <p style={{ color: 'var(--text-secondary)', fontSize: '0.85rem' }}>The feed returned no incident records at this check.</p>}
+                )) : <p style={{ color: 'var(--text-secondary)', fontSize: '0.875rem' }}>The feed returned no incident records at this check.</p>}
               </>
             )}
-            {roadStatus !== 'loaded' && <p style={{ color: 'var(--text-secondary)', fontSize: '0.85rem' }}>Use the official DriveNC map for current closures and incidents while this feed is unavailable.</p>}
-            <a href="https://drivenc.gov" target="_blank" rel="noopener noreferrer" className="btn btn-secondary" style={{ marginTop: '0.8rem', fontSize: '0.8rem' }}>Open official DriveNC <ExternalLink size={14} /></a>
+            {roadStatus !== 'loaded' && <p style={{ color: 'var(--text-secondary)', fontSize: '0.875rem' }}>Use the official DriveNC map for current closures and incidents while this feed is unavailable.</p>}
+            <a href="https://drivenc.gov" target="_blank" rel="noopener noreferrer" className="btn btn-secondary" style={{ marginTop: '0.8rem', fontSize: '0.875rem' }}>Open official DriveNC <ExternalLink size={14} /></a>
           </article>
 
           <article className="glass-card" style={{ padding: '1.3rem', background: '#fff' }}>
@@ -195,13 +195,13 @@ export default function LiveTravelConditions() {
               <AlertTriangle size={19} />
               <h3 style={{ fontSize: '1.15rem' }}>North Carolina ferry status</h3>
             </div>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.84rem', lineHeight: 1.55, marginBottom: '0.85rem' }}>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '0.875rem', lineHeight: 1.55, marginBottom: '0.85rem' }}>
               Ferry schedules and service interruptions can change with weather, water levels, and operational conditions.
               NCDOT provides route schedules and a free notification system for delays and cancellations.
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
-              <a href="https://www.ncdot.gov/travel-maps/ferry-tickets-services/schedule/default.aspx" target="_blank" rel="noopener noreferrer" className="btn btn-secondary" style={{ fontSize: '0.8rem' }}>Official ferry schedules & status <ExternalLink size={14} /></a>
-              <a href="https://www.ncdot.gov/travel-maps/ferry-tickets-services/Pages/ferry-information-notification-system.aspx" target="_blank" rel="noopener noreferrer" className="btn btn-secondary" style={{ fontSize: '0.8rem' }}>FINS text/email alerts <ExternalLink size={14} /></a>
+              <a href="https://www.ncdot.gov/travel-maps/ferry-tickets-services/schedule/default.aspx" target="_blank" rel="noopener noreferrer" className="btn btn-secondary" style={{ fontSize: '0.875rem' }}>Official ferry schedules & status <ExternalLink size={14} /></a>
+              <a href="https://www.ncdot.gov/travel-maps/ferry-tickets-services/Pages/ferry-information-notification-system.aspx" target="_blank" rel="noopener noreferrer" className="btn btn-secondary" style={{ fontSize: '0.875rem' }}>FINS text/email alerts <ExternalLink size={14} /></a>
             </div>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.72rem', marginTop: '0.7rem' }}>FINS alerts are sent by NCDOT for the specific routes a traveler selects; this guide does not claim a ferry route is operating until its official status is checked.</p>
           </article>
@@ -214,10 +214,10 @@ export default function LiveTravelConditions() {
             {tides.map(station => (
               <div key={station.id} style={{ padding: '0.8rem 0', borderTop: '1px solid rgba(0,0,0,0.08)' }}>
                 <strong style={{ color: 'var(--text-primary)', fontSize: '0.9rem' }}>{station.name}</strong>
-                <div style={{ fontSize: '0.76rem', color: 'var(--text-secondary)' }}>{station.area} · NOAA station {station.id} · local station time · feet · MLLW datum</div>
+                <div style={{ fontSize: '0.875rem', color: 'var(--text-secondary)' }}>{station.area} · NOAA station {station.id} · local station time · feet · MLLW datum</div>
                 {station.predictions.length ? (
                   <div style={{ overflowX: 'auto', marginTop: '0.55rem' }}>
-                    <table aria-label={`High and low tide predictions for ${station.name}`} style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.82rem', textAlign: 'left' }}>
+                    <table aria-label={`High and low tide predictions for ${station.name}`} style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.875rem', textAlign: 'left' }}>
                       <thead>
                         <tr style={{ borderBottom: '1px solid rgba(0,0,0,0.14)' }}>
                           <th scope="col" style={{ padding: '0.45rem 0.35rem' }}>Tide</th>
@@ -236,34 +236,39 @@ export default function LiveTravelConditions() {
                       </tbody>
                     </table>
                   </div>
-                ) : <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>No high/low tide predictions were returned for today.</p>}
+                ) : <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)' }}>No high/low tide predictions were returned for today.</p>}
               </div>
             ))}
-            {tideStatus !== 'loaded' && <p style={{ color: 'var(--text-secondary)', fontSize: '0.85rem' }}>Open NOAA's station map for current observations and predictions.</p>}
-            <a href="https://tidesandcurrents.noaa.gov/map/index.html?region=North%20Carolina" target="_blank" rel="noopener noreferrer" className="btn btn-secondary" style={{ marginTop: '0.8rem', fontSize: '0.8rem' }}>Open NOAA Tides & Currents <ExternalLink size={14} /></a>
+            {tideStatus !== 'loaded' && <p style={{ color: 'var(--text-secondary)', fontSize: '0.875rem' }}>Open NOAA's station map for current observations and predictions.</p>}
+            <a href="https://tidesandcurrents.noaa.gov/map/index.html?region=North%20Carolina" target="_blank" rel="noopener noreferrer" className="btn btn-secondary" style={{ marginTop: '0.8rem', fontSize: '0.875rem' }}>Open NOAA Tides & Currents <ExternalLink size={14} /></a>
           </article>
         </div>
 
         <section aria-labelledby="drivenc-map-heading" style={{ marginTop: '2rem' }}>
           <div style={{ textAlign: 'center', marginBottom: '0.9rem' }}>
             <h3 id="drivenc-map-heading" style={{ fontSize: '1.45rem', marginBottom: '0.35rem' }}>Interactive NCDOT DriveNC / TIMS Map</h3>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.84rem', maxWidth: '780px', margin: '0 auto' }}>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '0.875rem', maxWidth: '780px', margin: '0 auto' }}>
               Official NCDOT dashboard showing current traveler-information incidents. The dashboard is hosted by ArcGIS and may load separately from this guide.
             </p>
           </div>
-          <div style={{ borderRadius: '14px', overflow: 'hidden', border: '1px solid rgba(0,0,0,0.14)', background: '#fff' }}>
+          <div style={{ width: '100%', maxWidth: '100%', minWidth: 0, borderRadius: '14px', overflowX: 'auto', overflowY: 'hidden', border: '1px solid rgba(0,0,0,0.14)', background: '#fff' }}>
             <iframe
               title="Official NCDOT DriveNC and TIMS current incidents dashboard"
               src="https://ncdot.maps.arcgis.com/apps/dashboards/index.html#/d16841a31ea3487f803384f7233c6d53"
               loading="lazy"
               referrerPolicy="strict-origin-when-cross-origin"
               allowFullScreen
-              style={{ display: 'block', width: '100%', height: 'min(72vh, 760px)', minHeight: '480px', border: 0 }}
+              /* 2026-11-30 overflow fix (round 3): the ArcGIS dashboard's own layout is
+                 ~500px minimum wide (the measured 499px page width matches it). On
+                 desktop width: 100% still wins; on phones minWidth: 500px wins and the
+                 dashboard scrolls inside its own card (diff 3a) instead of widening
+                 the page. Same contained-scroll pattern the tide table already uses. */
+              style={{ display: 'block', width: '100%', minWidth: '500px', height: 'min(72vh, 760px)', minHeight: '480px', border: 0 }}
             />
           </div>
-          <p style={{ display: 'flex', justifyContent: 'center', gap: '0.8rem', flexWrap: 'wrap', marginTop: '0.7rem', fontSize: '0.8rem' }}>
-            <a href="https://ncdot.maps.arcgis.com/apps/dashboards/index.html#/d16841a31ea3487f803384f7233c6d53" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-blue-light)', fontWeight: 600 }}>Open full NCDOT dashboard <ExternalLink size={13} style={{ verticalAlign: 'middle' }} /></a>
-            <a href="https://drivenc.gov" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-blue-light)', fontWeight: 600 }}>Open DriveNC.gov <ExternalLink size={13} style={{ verticalAlign: 'middle' }} /></a>
+          <p style={{ display: 'flex', justifyContent: 'center', gap: '0.8rem', flexWrap: 'wrap', marginTop: '0.7rem', fontSize: '0.875rem' }}>
+            <a href="https://ncdot.maps.arcgis.com/apps/dashboards/index.html#/d16841a31ea3487f803384f7233c6d53" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-blue-light)', fontWeight: 600, display: 'inline-flex', alignItems: 'center', minHeight: '44px', padding: '0.5rem 0.75rem' }}>Open full NCDOT dashboard <ExternalLink size={13} style={{ verticalAlign: 'middle' }} /></a>
+            <a href="https://drivenc.gov" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-blue-light)', fontWeight: 600, display: 'inline-flex', alignItems: 'center', minHeight: '44px', padding: '0.5rem 0.75rem' }}>Open DriveNC.gov <ExternalLink size={13} style={{ verticalAlign: 'middle' }} /></a>
           </p>
         </section>
 

@@ -423,7 +423,7 @@ export default function HomePage({ navigate, onToggleSave, isSaved }) {
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '1rem', borderTop: '1px solid rgba(255,255,255,0.08)' }}>
                     <button
                       onClick={() => navigate(`/counties/${item.county.toLowerCase().replace(/\s+/g, '-')}-county`)}
-                      style={{ fontSize: '0.85rem', color: '#1d4ed8', fontWeight: 600 }}
+                      style={{ fontSize: '0.85rem', color: '#1d4ed8', fontWeight: 600, padding: '0.5rem 0.75rem', minHeight: '44px', display: 'inline-flex', alignItems: 'center' }}
                     >
                       View County Page
                     </button>
@@ -463,7 +463,7 @@ export default function HomePage({ navigate, onToggleSave, isSaved }) {
       <section style={{ padding: '4rem 0', background: 'rgba(255, 255, 255, 0.4)' }}>
         <div className="container">
           <div className="glass-card" style={{ padding: '3rem', borderLeft: '6px solid var(--accent-blue)', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '3rem' }}>
-            <div style={{ flex: '1 1 400px' }}>
+            <div style={{ flex: '1 1 400px', minWidth: 0 }}>
               <div className="badge badge-blue" style={{ marginBottom: '1rem' }}>
                 <ShieldCheck size={16} /> Official State Tourism Resources
               </div>
@@ -485,7 +485,7 @@ export default function HomePage({ navigate, onToggleSave, isSaved }) {
                 </a>
               </div>
             </div>
-            <div style={{ flex: '1 1 300px', display: 'flex', justifyContent: 'center' }}>
+            <div style={{ flex: '1 1 300px', minWidth: 0, display: 'flex', justifyContent: 'center' }}>
               <img 
                 src="https://www.visitnc.com/img/visitnc-logo.svg" 
                 alt="VisitNC Logo" 

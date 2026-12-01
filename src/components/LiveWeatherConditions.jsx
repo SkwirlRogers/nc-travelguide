@@ -158,12 +158,12 @@ export default function LiveWeatherConditions() {
           </div>
           {alerts.map(alert => <article key={alert.id} style={{ marginTop: '0.75rem', paddingTop: '0.75rem', borderTop: '1px solid rgba(0,0,0,0.08)' }}>
             <strong style={{ color: alert.severity === 'Extreme' || alert.severity === 'Severe' ? '#b91c1c' : '#9a3412' }}>{alert.event}</strong>
-            <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>{alert.area} · {alert.severity}</div>
-            {alert.headline && <p style={{ fontSize: '0.84rem', marginTop: '0.3rem' }}>{alert.headline}</p>}
+            <div style={{ fontSize: '0.875rem', color: 'var(--text-secondary)' }}>{alert.area} · {alert.severity}</div>
+            {alert.headline && <p style={{ fontSize: '0.875rem', marginTop: '0.3rem' }}>{alert.headline}</p>}
             {alert.expires && <div style={{ fontSize: '0.75rem' }}>Expires: {new Date(alert.expires).toLocaleString()}</div>}
-            <a href={alert.url} target="_blank" rel="noopener noreferrer" style={{ fontSize: '0.78rem', textDecoration: 'underline' }}>Open official NWS alert</a>
+            <a href={alert.url} target="_blank" rel="noopener noreferrer" style={{ fontSize: '0.875rem', textDecoration: 'underline', display: 'inline-flex', alignItems: 'center', minHeight: '44px', padding: '0.5rem 0.25rem' }}>Open official NWS alert</a>
           </article>)}
-          <div style={{ marginTop: '0.6rem', fontSize: '0.72rem', color: 'var(--text-secondary)' }}>Alerts are queried for the six featured destination coordinates. Follow local emergency instructions.</div>
+          <div style={{ marginTop: '0.6rem', fontSize: '0.875rem', color: 'var(--text-secondary)' }}>Alerts are queried for the six featured destination coordinates. Follow local emergency instructions.</div>
         </section>
         {error && <div role="status" style={{ margin: '0 0 1rem', padding: '0.8rem 1rem', borderRadius: '10px', background: '#fff7ed', color: '#9a3412', display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
           <AlertCircle size={17} /> {error}
@@ -178,7 +178,7 @@ export default function LiveWeatherConditions() {
                 <div style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', alignItems: 'flex-start' }}>
                   <div>
                     <h3 style={{ fontSize: '1.15rem', color: 'var(--text-primary)' }}>{station.name}</h3>
-                    <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>{station.region} · {station.elevation}</div>
+                    <div style={{ fontSize: '0.875rem', color: 'var(--text-secondary)' }}>{station.region} · {station.elevation}</div>
                   </div>
                   <Icon size={27} color={station.type === 'mountain' ? '#d97706' : station.type === 'coastal' ? '#0d9488' : '#2563eb'} />
                 </div>
@@ -188,7 +188,7 @@ export default function LiveWeatherConditions() {
                     <strong style={{ fontSize: '2.6rem', color: 'var(--text-primary)', lineHeight: 1 }}>{weather.temperature}°F</strong>
                     <span style={{ color: 'var(--text-secondary)', fontWeight: 600 }}>{weather.condition}</span>
                   </div>
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.65rem', padding: '0.85rem', background: '#f8fafc', borderRadius: 'var(--radius-sm)', fontSize: '0.84rem' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.65rem', padding: '0.85rem', background: '#f8fafc', borderRadius: 'var(--radius-sm)', fontSize: '0.875rem' }}>
                     <div><span style={{ color: 'var(--text-muted)' }}>Feels like </span><strong>{weather.feelsLike}°F</strong></div>
                     <div><span style={{ color: 'var(--text-muted)' }}>High / Low </span><strong>{weather.high}° / {weather.low}°</strong></div>
                     <div><span style={{ color: 'var(--text-muted)' }}>Wind </span><strong>{weather.wind} mph {weather.windDirection}</strong></div>
@@ -207,7 +207,7 @@ export default function LiveWeatherConditions() {
                       Conditions" section below, from the real NCDOT and NOAA
                       feeds; this card shows only live Open-Meteo weather. */}
                   {station.advisory && (
-                    <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.4rem', marginTop: '0.8rem', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
+                    <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.4rem', marginTop: '0.8rem', fontSize: '0.875rem', color: 'var(--text-secondary)' }}>
                       <AlertCircle size={15} style={{ flexShrink: 0, marginTop: '2px' }} />
                       <span>{station.advisory}</span>
                     </div>
@@ -218,9 +218,9 @@ export default function LiveWeatherConditions() {
           })}
         </div>
 
-        <div style={{ marginTop: '1.2rem', textAlign: 'center', fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
+        <div style={{ marginTop: '1.2rem', textAlign: 'center', fontSize: '0.875rem', color: 'var(--text-secondary)' }}>
           {lastUpdated ? 'Weather data refreshed ' + lastUpdated.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + '. ' : ''}
-          Forecast data provided by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline' }}>Open-Meteo</a>; official alerts provided by <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline' }}>National Weather Service</a>.
+          Forecast data provided by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', display: 'inline-flex', alignItems: 'center', minHeight: '44px', padding: '0.5rem 0.25rem' }}>Open-Meteo</a>; official alerts provided by <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', display: 'inline-flex', alignItems: 'center', minHeight: '44px', padding: '0.5rem 0.25rem' }}>National Weather Service</a>.
           "Rain chance today" is the highest hourly chance of rain at any point today — the current condition above it is right now, so a clear morning can still carry a high chance later in the day. Surf, tide and ferry conditions are in the "Live Road &amp; Coastal Conditions" section below, from the live NCDOT and NOAA feeds.
         </div>
       </div>

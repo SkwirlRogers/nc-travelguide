@@ -56,6 +56,13 @@
 html {
   scroll-behavior: smooth;
   color-scheme: light;
+  /* 2026-11-30 overflow fix (round 3): the page's only horizontal guard was
+     body { overflow-x: hidden }. That leaves html unguarded, so the document's
+     scrollable width still reported the overflowing width (LandingBoost
+     measured 499px on a 390px phone) and mobile browsers still let the page
+     pan sideways. `clip` (not `hidden`) is used so the sticky navbar keeps
+     working. */
+  overflow-x: clip;
 }
 
 body {
@@ -63,9 +70,15 @@ body {
   background-color: var(--bg-dark);
   color: var(--text-primary);
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
   min-height: 100vh;
 }
+
+/* 2026-11-30 overflow fix (round 3): no replaced element may exceed the viewport.
+   The county SVGs and the VisitNC logo are the widest media on the Discover page.
+   (Iframes are handled explicitly in their own component — diff 3 — so they are
+   deliberately NOT in this rule.) */
+img, svg, video { max-width: 100%; }
 
 /* Typography */
 h1, h2, h3, h4, h5, h6 {
@@ -437,7 +450,10 @@ body.dark-archive textarea:focus-visible {
 .nc-atlas-map-panel,.nc-atlas-results{min-width:0;background:#fff;border:1px solid rgba(15,40,60,.12);border-radius:14px;padding:1rem;box-shadow:0 8px 26px rgba(15,40,60,.055)}
 .nc-atlas-map-meta,.nc-atlas-result-top{display:flex;align-items:center;justify-content:space-between;gap:.5rem;color:#253b4a;font-size:.86rem}
 .nc-atlas-map-meta span,.nc-atlas-result-top span{color:#64748b;font-size:.76rem}
-.nc-atlas-map{display:block;width:100%;height:auto;max-height:490px;margin:.5rem auto;overflow:visible}
+/* overflow: visible -> hidden: countyCollectionPaths() guarantees the paths fit
+   inside the 900x500 viewBox, so nothing visual changes; this just removes the
+   one unclipped SVG path to the document. */
+.nc-atlas-map{display:block;width:100%;height:auto;max-height:490px;margin:.5rem auto;overflow:hidden}
 .nc-county-shape{cursor:pointer;stroke-linejoin:round;transition:fill-opacity .14s ease,stroke-width .14s ease;outline:none}
 .nc-county-shape:focus{stroke:#172b3a;stroke-width:3}
 .nc-county-muted{cursor:default}
@@ -640,8 +656,12 @@ footer a { color: var(--accent-blue-dark); }
 }
 .nc-pic-ready:hover { background: linear-gradient(135deg, #fde68a, #fbbf24); }
 .nc-pic-skip {
-  display: block; margin: 0.9rem auto 0; background: none; border: none; color: rgba(255,255,255,0.95);
+  display: inline-block; margin: 0.9rem auto 0; background: none; border: none; color: rgba(255,255,255,0.95);
   text-decoration: underline; font-size: 0.9rem; cursor: pointer;
+  /* 2026-11-30 overflow fix (round 3): was 162x17px — under the 24px minimum
+     tap height. 44px tall now. Still the same skip link under the picture;
+     the gold button is untouched. (Centers via .nc-pic-welcome's text-align.) */
+  min-height: 44px; padding: 0.6rem 1rem;
 }
 .nc-pic-loading { color: #fff; font-weight: 700; padding: 3rem 1rem; text-align: center; }
 @media (max-width: 640px) {
