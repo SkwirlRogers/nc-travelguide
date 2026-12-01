@@ -30,10 +30,9 @@ export default function HomePage({ navigate, onToggleSave, isSaved }) {
   };
 
   return (
-    <div className="animate-fade-in">
-      {/* Welcome intro layer: sits on top of the existing homepage; dismissing
-          it reveals the guide underneath. Nothing below this is changed. */}
+    <>
       {welcomeOpen && <WelcomeIntro onEnter={() => setWelcomeOpen(false)} navigate={navigate} />}
+      <div className="animate-fade-in">
 
       {/* 1. Grand Opening Hero Display (Linn Cove Viaduct) */}
       <section style={{
@@ -503,6 +502,7 @@ export default function HomePage({ navigate, onToggleSave, isSaved }) {
 
       {/* 6. Integrated Interactive Travel Hub (DriveNC, TripAdvisor, NC Tripping, EDPNC) */}
       <InteractiveTravelHub navigate={navigate} />
-    </div>
+      </div>
+    </>
   );
 }

@@ -1,13 +1,11 @@
 import React, { useState } from 'react';
-import { MapPin, Navigation, Star, Compass, TrendingUp, AlertTriangle, CheckCircle, Info, ExternalLink } from 'lucide-react';
+import { MapPin, Navigation, Star, Compass, TrendingUp, ExternalLink } from 'lucide-react';
 
 const CORRIDORS = [
   {
     id: 'brp',
     name: 'Blue Ridge Parkway (NC Section)',
     region: 'Mountain',
-    status: 'Scenic Advisory',
-    statusType: 'amber',
     miles: '252 miles (Milepost 217–469)',
     highlights: 'Linn Cove Viaduct, Grandfather Mountain, Craggy Gardens, Mount Mitchell',
     advisory: 'Check seasonal fog & high-elevation weather advisories near Milepost 305–355.'
@@ -16,8 +14,6 @@ const CORRIDORS = [
     id: 'i40',
     name: 'I-40 Mountain-to-Coast Corridor',
     region: 'Statewide',
-    status: 'Clear',
-    statusType: 'emerald',
     miles: '420 miles (Tennessee Line to Wilmington)',
     highlights: 'Asheville, Winston-Salem, Greensboro, Raleigh, Wilmington',
     advisory: 'Normal traffic flow across Piedmont & Coastal sections.'
@@ -26,8 +22,6 @@ const CORRIDORS = [
     id: 'nc12',
     name: 'Outer Banks Scenic Byway (NC-12)',
     region: 'Atlantic Coastal',
-    status: 'Ferry & Tide Watch',
-    statusType: 'blue',
     miles: '138 miles (Corolla to Beaufort)',
     highlights: 'Cape Hatteras Lighthouse, Ocracoke Island Ferry, Jockey’s Ridge',
     advisory: 'NCDOT Ocracoke–Cedar Island & Hatteras ferries operating on regular schedule.'
@@ -36,8 +30,6 @@ const CORRIDORS = [
     id: 'i85',
     name: 'I-85 Piedmont Crescent',
     region: 'Central Piedmont',
-    status: 'Clear',
-    statusType: 'emerald',
     miles: '166 miles (Gastonia to Henderson)',
     highlights: 'Charlotte Metro, Concord, Lexington BBQ, Greensboro, Durham',
     advisory: 'Peak commuter hours 7:30–9:00 AM & 4:30–6:30 PM near Charlotte & Durham.'
@@ -48,32 +40,24 @@ const TRIPADVISOR_PICKS = [
   {
     title: 'Biltmore Estate & Gardens',
     location: 'Asheville, Buncombe County',
-    rating: 4.8,
-    reviews: '24,310',
     category: 'Historic Landmark',
     quote: '"An unforgettable Gilded Age masterpiece surrounded by the Blue Ridge Mountains."'
   },
   {
     title: 'Wright Brothers National Memorial',
     location: 'Kill Devil Hills, Dare County',
-    rating: 4.7,
-    reviews: '8,940',
     category: 'National Park',
     quote: '"Standing on the exact spot of the first flight is awe-inspiring."'
   },
   {
     title: 'North Carolina Zoo',
     location: 'Asheboro, Randolph County',
-    rating: 4.7,
-    reviews: '11,250',
     category: 'Family & Wildlife',
     quote: '"The largest natural-habitat zoo in the world—plan a full day!"'
   },
   {
     title: 'USS North Carolina Battleship',
     location: 'Wilmington, New Hanover County',
-    rating: 4.8,
-    reviews: '9,620',
     category: 'Maritime History',
     quote: '"Incredible self-guided tour through WWII naval history on the Cape Fear River."'
   }
@@ -111,10 +95,10 @@ export default function InteractiveTravelHub({ navigate }) {
             <Compass size={15} /> Integrated State Travel Intelligence
           </div>
           <h2 style={{ fontSize: '2.2rem', marginBottom: '0.5rem', color: 'var(--text-primary)' }}>
-            Live Corridors, Traveler Ratings & <span className="text-gradient-amber">Local Guides</span>
+            Corridor References, Featured Experiences & <span className="text-gradient-amber">Local Guides</span>
           </h2>
           <p style={{ color: 'var(--text-secondary)', maxWidth: '700px', margin: '0 auto' }}>
-            Real-time NCDOT/DriveNC corridor status, top-rated traveler picks, NC Tripping weekend guides, and EDPNC tourism highlights—built right into your trip planner.
+            Major North Carolina route references and traveler advisories, featured destinations, NC Tripping weekend guides, and EDPNC tourism highlights—built right into your trip planner. Check current road conditions through DriveNC.
           </p>
         </div>
 
@@ -126,7 +110,7 @@ export default function InteractiveTravelHub({ navigate }) {
                 <Navigation size={22} color="var(--accent-amber)" />
               </div>
               <div>
-                <h3 style={{ fontSize: '1.35rem', color: 'var(--text-primary)' }}>NC Corridor & Travel Status (DriveNC / NCDOT)</h3>
+                <h3 style={{ fontSize: '1.35rem', color: 'var(--text-primary)' }}>NC Corridor Reference (DriveNC / NCDOT)</h3>
                 <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>Select a major North Carolina highway or scenic byway to view route highlights & advisories</p>
               </div>
             </div>
@@ -152,7 +136,6 @@ export default function InteractiveTravelHub({ navigate }) {
                   }}
                 >
                   <div style={{ fontWeight: 700, fontSize: '0.95rem', color: 'var(--text-primary)', marginBottom: '0.35rem' }}>{c.name}</div>
-                  <span className={`badge badge-${c.statusType}`} style={{ fontSize: '0.7rem' }}>{c.status}</span>
                 </button>
               );
             })}
@@ -179,30 +162,28 @@ export default function InteractiveTravelHub({ navigate }) {
             <div>
               <div style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>Traveler Advisory</div>
               <div style={{ fontSize: '0.9rem', color: 'var(--text-primary)', marginTop: '0.2rem', display: 'flex', alignItems: 'flex-start', gap: '0.4rem' }}>
-                {selectedCorridor.statusType === 'emerald' ? <CheckCircle size={16} color="#10b981" style={{ flexShrink: 0, marginTop: '2px' }} /> : <AlertTriangle size={16} color="#f59e0b" style={{ flexShrink: 0, marginTop: '2px' }} />}
                 <span>{selectedCorridor.advisory}</span>
               </div>
             </div>
           </div>
         </div>
 
-        {/* 2. TripAdvisor Top-Rated & NC Tripping Guides Grid */}
+        {/* 2. Featured NC Experiences & NC Tripping Guides Grid */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '1.5rem', marginBottom: '2rem' }}>
-          {/* TripAdvisor Style Reviews */}
+          {/* Featured destinations — no undated review metrics */}
           <div className="glass-card" style={{ padding: '1.75rem', borderTop: '4px solid #00aa6c' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <Star size={20} color="#00aa6c" fill="#00aa6c" />
-                <h3 style={{ fontSize: '1.25rem', color: 'var(--text-primary)' }}>Top-Rated NC Experiences</h3>
+                <h3 style={{ fontSize: '1.25rem', color: 'var(--text-primary)' }}>Featured NC Experiences</h3>
               </div>
-              <span className="badge badge-emerald">Traveler Choice</span>
+              <span className="badge badge-emerald">Featured Places</span>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
               {TRIPADVISOR_PICKS.map((pick, i) => (
                 <div key={i} style={{ paddingBottom: '0.85rem', borderBottom: i < TRIPADVISOR_PICKS.length - 1 ? '1px solid rgba(0,0,0,0.08)' : 'none' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <strong style={{ color: 'var(--text-primary)', fontSize: '0.98rem' }}>{pick.title}</strong>
-                    <span style={{ fontSize: '0.82rem', fontWeight: 700, color: '#00aa6c' }}>★ {pick.rating} ({pick.reviews})</span>
                   </div>
                   <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginBottom: '0.25rem' }}>{pick.location} • {pick.category}</div>
                   <div style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', fontStyle: 'italic' }}>{pick.quote}</div>

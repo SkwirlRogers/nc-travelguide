@@ -88,6 +88,17 @@ export default function WelcomeIntro({ onEnter, navigate }) {
   const [imgSrc, setImgSrc] = useState(null);
   const [failed, setFailed] = useState(false);
 
+  // Keep the page behind the welcome from scrolling. Restore the exact
+  // previous inline value when the welcome closes or this component unmounts.
+  useEffect(() => {
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, []);
+
   useEffect(() => {
     let cancelled = false;
     let objectUrl = null;
@@ -122,7 +133,10 @@ export default function WelcomeIntro({ onEnter, navigate }) {
   }, [onEnter]);
 
   const goTexas = () => {
-    if (typeof navigate === 'function') navigate('/history/texas');
+    if (typeof navigate === 'function') {
+      onEnter();
+      navigate('/history/texas');
+    }
   };
 
   return (

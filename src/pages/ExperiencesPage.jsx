@@ -3,6 +3,29 @@ import { Search, MapPin, Filter, ExternalLink, Heart, ArrowRight, Utensils, Hote
 import { searchExperiences } from '../utils/experienceHelpers';
 import { getAllCounties } from '../utils/countyDirectoryHelpers';
 
+// Return a safe external URL for a real URL or domain; reject affiliate notes.
+const getSafeExternalUrl = (value) => {
+  if (typeof value !== 'string') return null;
+  const raw = value.trim();
+  if (!raw || /\s/.test(raw)) return null;
+  const candidate = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+  try {
+    const url = new URL(candidate);
+    if (
+      !['http:', 'https:'].includes(url.protocol) ||
+      !url.hostname.includes('.') ||
+      !/^[a-z0-9.-]+$/i.test(url.hostname) ||
+      url.username ||
+      url.password
+    ) {
+      return null;
+    }
+    return url.href;
+  } catch {
+    return null;
+  }
+};
+
 export default function ExperiencesPage({ initialQuery = '', initialRegion = 'all', navigate, onToggleSave, isSaved }) {
   const [query, setQuery] = useState(initialQuery);
   const [typeFilter, setTypeFilter] = useState('all');
@@ -199,6 +222,7 @@ export default function ExperiencesPage({ initialQuery = '', initialRegion = 'al
           }}>
             {results.map((item) => {
               const saved = isSaved(item.id);
+              const targetUrl = getSafeExternalUrl(item.targetLink);
               const badgeClass = item.type === 'Attraction' ? 'badge-amber' : item.type === 'Hotel' ? 'badge-blue' : 'badge-emerald';
 
               return (
@@ -271,9 +295,9 @@ export default function ExperiencesPage({ initialQuery = '', initialRegion = 'al
                           View profile
                         </button>
                       )}
-                      {item.targetLink && (
+                      {targetUrl && (
                         <a
-                          href={item.targetLink.startsWith('http') ? item.targetLink : `https://${item.targetLink}`}
+                          href={targetUrl}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="btn btn-secondary"

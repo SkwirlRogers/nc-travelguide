@@ -4,6 +4,29 @@ import { getCountyDetails, getCountyHistory } from '../utils/countyDetailHelpers
 import { formatNumber } from '../utils/countyDirectoryHelpers';
 import CountyOutlineMap from '../components/CountyOutlineMap';
 
+// Return a safe external URL for a real URL or domain; reject affiliate notes.
+const getSafeExternalUrl = (value) => {
+  if (typeof value !== 'string') return null;
+  const raw = value.trim();
+  if (!raw || /\s/.test(raw)) return null;
+  const candidate = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+  try {
+    const url = new URL(candidate);
+    if (
+      !['http:', 'https:'].includes(url.protocol) ||
+      !url.hostname.includes('.') ||
+      !/^[a-z0-9.-]+$/i.test(url.hostname) ||
+      url.username ||
+      url.password
+    ) {
+      return null;
+    }
+    return url.href;
+  } catch {
+    return null;
+  }
+};
+
 export default function CountyDetailPage({ countySlug, subTab = 'guides', navigate, onToggleSave, isSaved }) {
   const county = getCountyDetails(countySlug);
   const countyHistory = getCountyHistory(countySlug);
@@ -363,6 +386,7 @@ export default function CountyDetailPage({ countySlug, subTab = 'guides', naviga
                   {county.attractions.map((item, idx) => {
                     const itemId = `attr-${item.Slug || idx}`;
                     const saved = isSaved(itemId);
+                    const websiteUrl = getSafeExternalUrl(item['Website / Affiliate Link']);
                     return (
                       <div key={idx} className="glass-card" style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                         <div>
@@ -381,9 +405,9 @@ export default function CountyDetailPage({ countySlug, subTab = 'guides', naviga
                           <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.5, marginBottom: '1rem' }}>{item.Description}</p>
                         </div>
 
-                        {item['Website / Affiliate Link'] && (
+                        {websiteUrl && (
                           <a
-                            href={item['Website / Affiliate Link'].startsWith('http') ? item['Website / Affiliate Link'] : `https://${item['Website / Affiliate Link']}`}
+                            href={websiteUrl}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="btn btn-secondary"
