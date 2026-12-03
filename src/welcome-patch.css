@@ -125,3 +125,48 @@
     max-height: 320px !important;
   }
 }
+
+/* ---- 2026-12-03 welcome sandwich (LIVE 2026-12-03) ---- */
+/* The welcome is a three-layer sandwich (see WelcomeIntro.jsx): the
+ * picture's clean top slice, the cropped animated map/road video band,
+ * and the picture's clean bottom slice — stacked full-width with their
+ * true proportions. No cover scaling anywhere, so the video band fits
+ * the frame at phone width with NO side-cropping (the live check found
+ * the cropping was in the welcome dialog itself: the illustration was
+ * scaled cover-style to viewport height with overflow hidden, so on a
+ * narrow phone only the centre strip showed; this sandwich does not do
+ * that). The frame takes the stack's own height: the 1152/2048
+ * aspect-ratio from index.css is switched off here. "Travel Guide" sits
+ * just under the picture's "Welcome to North Carolina" heading — in the
+ * sandwich that is 28.2% down the frame, not the 15.2% it was on the
+ * tall portrait picture. (The 16:9 full-video swap from earlier today
+ * is superseded by this sandwich; its .nc-pic-frame--video rules are
+ * removed.) */
+.nc-pic-frame--sandwich { aspect-ratio: auto; display: flex; flex-direction: column; }
+.nc-pic-sandwich-top,
+.nc-pic-sandwich-bottom { display: block; width: 100%; height: auto; }
+.nc-pic-video-band { display: block; width: 100%; height: auto; object-fit: contain; }
+.nc-pic-frame--sandwich .nc-pic-guide { top: 28.2%; }
+/* In the sandwich the map band is 29.7-50.6% down the frame, so dead-centre
+ * of the map is 40% — the button moves from 37% (the portrait picture's
+ * centre) to 40% so it sits dead-centre on the animated band and clears
+ * the "Travel Guide" line above it (at 37% its top edge crowded the
+ * guide text). Position, size and text otherwise unchanged; in
+ * picture-fallback mode the button stays at 37%. */
+.nc-pic-frame--sandwich .nc-pic-ready { top: 40%; }
+
+/* ---- 2026-12-03 gradient Ready button (LIVE 2026-12-03) ---- */
+/* The gold "Ready to Travel" button keeps its position, size and text;
+ * only its background becomes a dark-brown gradient running coast to
+ * coast (left to right): the journey from the Mountains, through the
+ * Piedmont, to the Coast. NOTE: the stylesheet's text colour was #000
+ * (black); on the dark brown gradient the text is set to the gold/cream
+ * she described (#fde68a, the same cream-gold as "Travel Guide") so the
+ * button stays readable. She judges keep-or-change in the preview. */
+.nc-pic-ready {
+  background: linear-gradient(90deg, #241307 0%, #4a2c14 34%, #6b4423 67%, #835a2c 100%);
+  color: #fde68a;
+}
+.nc-pic-ready:hover {
+  background: linear-gradient(90deg, #2e1a09 0%, #5a3618 34%, #7d5028 67%, #96683a 100%);
+}
