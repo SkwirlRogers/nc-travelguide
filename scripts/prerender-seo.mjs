@@ -54,6 +54,12 @@ const sectionPages = {
     type: "CollectionPage",
     about: "North Carolina history, historic places, and regional heritage"
   },
+  "/history/texas": {
+    title: "Texas: The Hidden History Behind the Tiny Star | NC Travel Guide",
+    description: "The tiny Texas on the North Carolina welcome screen opens a hidden-history doorway: Indigenous Texas, Spanish missions, Mexican Texas, the Republic of Texas, and Texas as a leading state of the South.",
+    type: "WebPage",
+    about: "Texas hidden history, pre-American territory, and the American South"
+  },
   "/travel-ideas": {
     title: "North Carolina Travel Ideas & Itineraries | NC Travel Guide",
     description: "Explore North Carolina travel ideas, regional itineraries, attractions, and destination inspiration across the state's mountains, Piedmont, Sandhills, and coast.",
@@ -413,6 +419,14 @@ function renderStaticRoute(route, definition) {
 
 const routes = [...sitemap.matchAll(/<loc>(https:\/\/[^<]+)<\/loc>/g)]
   .map((match) => new URL(match[1]).pathname.replace(/\/$/, "") || "/");
+// Real app routes that are not in the sitemap but must keep working on direct
+// load once the top-level 404.html disables the SPA fallback. /history/texas
+// is the hidden-history doorway linked from the welcome screen's tiny Texas
+// (a button, not a sitemap link). Deliberately NOT added to sitemap.xml.
+const extraRoutes = ["/history/texas"];
+for (const extraRoute of extraRoutes) {
+  if (!routes.includes(extraRoute)) routes.push(extraRoute);
+}
 let written = 0;
 for (const route of routes) {
   const definition = routeDefinition(route);
